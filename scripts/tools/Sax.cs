@@ -32,4 +32,8 @@ public partial class Sax : Tools
 			}
 		}
 	}
+    public override void stopUsingTool()
+    {
+        base.stopUsingTool();
+    }
 }

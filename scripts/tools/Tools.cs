@@ -24,4 +24,5 @@ public partial class Tools : Node3D
         }
     }
     public virtual void useTool() {}
+    public virtual void stopUsingTool(){}
 }

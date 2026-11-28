@@ -64,6 +64,10 @@ public partial class Player : CharacterBody3D
 		{
 			_currentTool.useTool();
 		}	
+		if (Input.IsActionJustReleased("action"))
+		{
+			_currentTool.stopUsingTool();
+		}
 		if (Input.IsActionJustPressed("crouch"))
 		{
 			if (_isCrouching)

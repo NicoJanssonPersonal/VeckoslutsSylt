@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b0frlo2iug7e5" path="res://scenes/handTool.tscn" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://d7hnpkousbb1" path="res://scenes/sax.tscn" id="3_qlg0r"]
 [ext_resource type="PackedScene" uid="uid://dncbgtacdf1og" path="res://scenes/scythe.tscn" id="4_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://cy7aeu7nerdqn" path="res://scenes/weed_whacker.tscn" id="5_qlg0r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abqvh"]
 
@@ -11,11 +12,8 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cbyeo"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1521399822 node_paths=PackedStringArray("handTool", "saxTool", "scytheTool", "_rayCast")]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1521399822 node_paths=PackedStringArray("_rayCast")]
 script = ExtResource("1_4flbx")
-handTool = NodePath("HEAD/Camera3D/RayCast3D/HandTool")
-saxTool = NodePath("HEAD/Camera3D/RayCast3D/Sax")
-scytheTool = NodePath("HEAD/Camera3D/RayCast3D/scythe")
 _rayCast = NodePath("HEAD/Camera3D/RayCast3D")
 
 [node name="HEAD" type="Node3D" parent="." unique_id=557298017]
@@ -38,6 +36,11 @@ visible = false
 
 [node name="scythe" parent="HEAD/Camera3D/RayCast3D" unique_id=1229385757 instance=ExtResource("4_tuyoq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.39154994, -1.4782699, -1.223116)
+visible = false
+_damage = 30
+
+[node name="weedWhacker" parent="HEAD/Camera3D/RayCast3D" unique_id=291858807 instance=ExtResource("5_qlg0r")]
+transform = Transform3D(0.9472788, -3.686237e-09, 0.32041082, 0.252711, 0.6147666, -0.74712753, -0.19697787, 0.7887092, 0.5823554, 0.09404853, -2.1521695, -1.6910702)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

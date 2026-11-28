@@ -33,4 +33,8 @@ public partial class HandTool : Tools
 
 		}
 	}
+	public override void stopUsingTool()
+	{
+		base.stopUsingTool();
+	}
 }

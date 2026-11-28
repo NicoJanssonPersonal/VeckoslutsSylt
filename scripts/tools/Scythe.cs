@@ -51,4 +51,8 @@ public partial class Scythe : Tools
 			}
 		}
 	}
+	public override void stopUsingTool()
+	{
+		base.stopUsingTool();
+	}
 }
