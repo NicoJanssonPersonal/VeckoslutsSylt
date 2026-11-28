@@ -5,6 +5,9 @@ public partial class Gamemanager : Node
 {
 	public const string SavePath = "user://settings.cfg";
 	[Export] private UiManager uiManager;
+    
+    public static float CurrentMoney { get; private set; }
+
 	private float _currentMoney;
 	private int _weeds;
 	private bool _isDirty = false;
@@ -13,16 +16,18 @@ public partial class Gamemanager : Node
 	{
 		LoadGameData();
 		// Subscribe to the global EventBus
-		EventBus.Instance.MoneyEarned += UpdateMoney;
+		EventBus.Instance.UpdateMoney += UpdateMoney;
 		EventBus.Instance.WeedPicked += UpdateWeedsPicked;
 
 		// Update UI with loaded save data immediately on start
 		uiManager.displayMoney(_currentMoney.ToString("F2"));
 		uiManager.displayWeedsCollected(_weeds.ToString());
+        EventBus.Instance.EmitSignal(EventBus.SignalName.currentMoney, _currentMoney);
 	}
 	public void UpdateMoney(float moneyToAdd)
 	{
 		_currentMoney += moneyToAdd;
+        CurrentMoney = _currentMoney;
 		uiManager.displayMoney(_currentMoney.ToString("F2"));
 		_isDirty = true;
         EventBus.Instance.EmitSignal(EventBus.SignalName.currentMoney, _currentMoney);
@@ -91,7 +96,7 @@ public partial class Gamemanager : Node
 	{
 		if (EventBus.Instance != null)
 		{
-			EventBus.Instance.MoneyEarned -= UpdateMoney;
+			EventBus.Instance.UpdateMoney -= UpdateMoney;
 			EventBus.Instance.WeedPicked -= UpdateWeedsPicked;
 		}
 	}

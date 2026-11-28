@@ -23,6 +23,35 @@ public partial class Player : CharacterBody3D
     private Tools[] _tools;
     private Tools _currentTool;
     private int _currentToolIndex;
+
+    private PackedScene _shopScene = GD.Load<PackedScene>("res://scenes/super_weed_whacker_shop.tscn");
+    private SuperWeedWhackerShop _activeShop;
+
+    private void OpenShop()
+    {
+        if (_activeShop != null && GodotObject.IsInstanceValid(_activeShop))
+            return;
+        _activeShop = _shopScene.Instantiate<SuperWeedWhackerShop>();
+        _activeShop.Closed += CloseShop;
+        _activeShop.RefreshAffordability(Gamemanager.CurrentMoney);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        GetTree().CurrentScene.AddChild(_activeShop);
+    }
+
+    private void CloseShop()
+    {
+        if (_activeShop != null && GodotObject.IsInstanceValid(_activeShop))
+        {
+            _activeShop.Closed -= CloseShop;
+            _activeShop.QueueFree();
+            _activeShop = null;
+        }
+
+        if (!GetTree().Paused)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+        }
+    }
 	
     public override void _Ready()
 	{
@@ -115,43 +144,57 @@ public partial class Player : CharacterBody3D
 		MoveAndSlide();
 	}
 
-	public override void _UnhandledInput(InputEvent @event)
-	{
-		if (GetTree().Paused || Input.MouseMode != Input.MouseModeEnum.Captured)
-			return;
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
+        {
+            if (keyEvent.Keycode == Key.I)
+            {
+                if (_activeShop != null && GodotObject.IsInstanceValid(_activeShop))
+                    CloseShop();
+                else
+                    OpenShop();
+                return;
+            }
 
-		if (@event is InputEventMouseMotion mouseMotion)
-		{
-			float sens = Settings.MouseSensitivity;
+            if (keyEvent.Keycode == Key.Escape && _activeShop != null && GodotObject.IsInstanceValid(_activeShop))
+			{
+				CloseShop();
+				return;
+			}
+        }
 
-			_head.RotateY(-mouseMotion.Relative.X * sens);
-			_cam.RotateX(-mouseMotion.Relative.Y * sens);
+        if (GetTree().Paused || Input.MouseMode != Input.MouseModeEnum.Captured)
+            return;
 
-			Vector3 camRot = _cam.Rotation;
-			camRot.X = Mathf.Clamp(camRot.X, Mathf.DegToRad(-80.0f), Mathf.DegToRad(75.0f));
-			_cam.Rotation = camRot;
-		}
+        if (@event is InputEventMouseMotion mouseMotion)
+        {
+            float sens = Settings.MouseSensitivity;
+
+            _head.RotateY(-mouseMotion.Relative.X * sens);
+            _cam.RotateX(-mouseMotion.Relative.Y * sens);
+
+            Vector3 camRot = _cam.Rotation;
+            camRot.X = Mathf.Clamp(camRot.X, Mathf.DegToRad(-80.0f), Mathf.DegToRad(75.0f));
+            _cam.Rotation = camRot;
+        }
 
         if (@event is InputEventMouseButton mouseEvent && mouseEvent.Pressed)
         {
             if (mouseEvent.ButtonIndex == MouseButton.WheelUp)
             {
                 _currentToolIndex++;
-                if (_currentToolIndex > _tools.Count())
-                    _currentToolIndex = 0;
-                
-                SetTool(_currentToolIndex);
+
+                SetTool((_currentToolIndex + _tools.Length) % _tools.Length);
             }
             else if (mouseEvent.ButtonIndex == MouseButton.WheelDown)
             {
                 _currentToolIndex--;
-                if (_currentToolIndex < 0)
-                    _currentToolIndex = _tools.Count() - 1;
 
-                SetTool(_currentToolIndex);
+                SetTool((_currentToolIndex + _tools.Length) % _tools.Length);
             }
         }
-	}
+    }
 
     public void SetTool(int index)
     {

@@ -2,12 +2,13 @@ using Godot;
 
 public partial class StoreItemCard : MarginContainer
 {
-	protected Texture2D itemImage;
-	protected string itemTitle, itemDesc, itemStats;
-	protected float itemCost;
+	protected Texture2D ItemImage;
+	protected string ItemTitle, ItemDesc, ItemStats;
+	protected float ItemCost;
 	private bool _isBought = false;
-	[Export] private Label itemTitleLabel, itemDescLabel, itemStatsLabel;
-	[Export] private TextureRect itemImageRect;
+
+	[Export] private Label ItemTitleLabel, ItemDescLabel, ItemStatsLabel;
+	[Export] private TextureRect ItemImageRect;
 	[Export] private Button _buyButton;
 	[Export] private ColorRect _bought;
 
@@ -18,16 +19,18 @@ public partial class StoreItemCard : MarginContainer
 			_buyButton.Pressed += Buy;
 		}
 		EventBus.Instance.currentMoney += CanAfford;
+        CanAfford(Gamemanager.CurrentMoney);
 	}
 	public void SetupCard(string title, string desc, string stats, string imagePath, float cost)
 	{
-		itemTitle = title;
-		itemDesc = desc;
-		itemStats = stats;
-		itemImage = GD.Load<Texture2D>(imagePath);
-		itemCost = cost;
+		ItemTitle = title;
+		ItemDesc = desc;
+		ItemStats = stats;
+		ItemImage = GD.Load<Texture2D>(imagePath);
+		ItemCost = cost;
 
 		PopulateCard();
+        CanAfford(Gamemanager.CurrentMoney);
 	}
 	public override void _ExitTree()
 	{
@@ -40,26 +43,26 @@ public partial class StoreItemCard : MarginContainer
 
 	protected void PopulateCard()
 	{
-		itemTitleLabel.Text = itemTitle;
-		itemDescLabel.Text = itemDesc;
-		itemStatsLabel.Text = itemStats;
-		_buyButton.Text = itemCost.ToString() + "coins";
+		ItemTitleLabel.Text = ItemTitle;
+		ItemDescLabel.Text = ItemDesc;
+		ItemStatsLabel.Text = ItemStats;
+		_buyButton.Text = ItemCost.ToString() + "coins";
 
-		itemImageRect.Texture = itemImage;
+		ItemImageRect.Texture = ItemImage;
 	}
 	private void Buy()
 	{
-		if (_isBought) return;
+		if (_isBought || Gamemanager.CurrentMoney < ItemCost) return;
 
 		_isBought = true;
 		_bought.Visible = true;
 		_buyButton.Disabled = true;
 
 		// Emit a purchase signal on your EventBus so your currency manager subtracts `cost`
-		// Example: EventBus.Instance.EmitSignal(EventBus.SignalName.ItemPurchased, cost);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.UpdateMoney, -ItemCost);
 	}
 
-	private void CanAfford(float money)
+	public void CanAfford(float money)
 	{
 		if (_isBought)
 		{
@@ -67,6 +70,6 @@ public partial class StoreItemCard : MarginContainer
 			return;
 		}
 
-		_buyButton.Disabled = money < itemCost;
+		_buyButton.Disabled = money < ItemCost;
 	}
 }
