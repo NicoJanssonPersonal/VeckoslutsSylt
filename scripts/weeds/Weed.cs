@@ -24,7 +24,7 @@ public partial class Weed : StaticBody3D
 		{
 			//gameManager.UpdateWeedsPicked();
 			EventBus.Instance.EmitSignal(EventBus.SignalName.WeedPicked);
-            EventBus.Instance.EmitSignal(EventBus.SignalName.MoneyEarned, Reward);
+            EventBus.Instance.EmitSignal(EventBus.SignalName.UpdateMoney, Reward);
 			QueueFree();
 		}
 	}

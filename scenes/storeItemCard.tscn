@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bmefcv6opto4x" path="res://scripts/StoreItemCard.cs" id="1_eh5df"]
 [ext_resource type="Texture2D" uid="uid://cfspor0mpmk3p" path="res://assets/icons/handIconArtboard-1.png" id="1_meyvl"]
 
-[node name="marginContainer" type="MarginContainer" unique_id=1577150487 node_paths=PackedStringArray("itemTitleLabel", "itemDescLabel", "itemStatsLabel", "itemImageRect", "_buyButton", "_bought")]
+[node name="marginContainer" type="MarginContainer" unique_id=1577150487 node_paths=PackedStringArray("ItemTitleLabel", "ItemDescLabel", "ItemStatsLabel", "ItemImageRect", "_buyButton", "_bought")]
 custom_minimum_size = Vector2(180, 150)
 offset_right = 180.0
 offset_bottom = 314.0
@@ -13,10 +13,10 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 script = ExtResource("1_eh5df")
-itemTitleLabel = NodePath("item/itemTitel")
-itemDescLabel = NodePath("item/itemDesc")
-itemStatsLabel = NodePath("item/itemStats")
-itemImageRect = NodePath("item/itemPicture")
+ItemTitleLabel = NodePath("item/itemTitel")
+ItemDescLabel = NodePath("item/itemDesc")
+ItemStatsLabel = NodePath("item/itemStats")
+ItemImageRect = NodePath("item/itemPicture")
 _buyButton = NodePath("item/BUYBUTTON")
 _bought = NodePath("ColorRect2")
 
