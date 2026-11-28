@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://dk2n6v17p2cak"]
 
-[ext_resource type="Script" uid="uid://dd7muoutrsxhd" path="res://scripts/Settings.cs" id="1_5p8wc"]
+[ext_resource type="Script" uid="uid://dd7muoutrsxhd" path="res://scripts/system/Settings.cs" id="1_5p8wc"]
 
-[node name="settings" type="CanvasLayer" unique_id=314644013 node_paths=PackedStringArray("_applyButton", "_Sensitivty")]
+[node name="settings" type="CanvasLayer" unique_id=314644013 node_paths=PackedStringArray("_applyButton", "_sensitivtyInput", "_volumeInput", "_volumeSlider")]
 process_mode = 3
-visible = false
 script = ExtResource("1_5p8wc")
 _applyButton = NodePath("APPLY")
-_Sensitivty = NodePath("SENSITIVITY(HBOX)/LineEdit")
+_sensitivtyInput = NodePath("SENSITIVITY(HBOX)/LineEdit")
+_volumeInput = NodePath("SENSITIVITY(HBOX)2/LineEdit")
+_volumeSlider = NodePath("SENSITIVITY(HBOX)2/HSlider")
 
 [node name="SENSITIVITY(HBOX)" type="HBoxContainer" parent="." unique_id=988513154]
 anchors_preset = 8
@@ -28,6 +29,33 @@ text = "SENSITIVITY"
 vertical_alignment = 1
 
 [node name="LineEdit" type="LineEdit" parent="SENSITIVITY(HBOX)" unique_id=1699358245]
+layout_mode = 2
+
+[node name="SENSITIVITY(HBOX)2" type="HBoxContainer" parent="." unique_id=1744081006]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -82.5
+offset_top = 26.0
+offset_right = 82.5
+offset_bottom = 66.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="SENSITIVITY(HBOX)2" unique_id=1149712157]
+layout_mode = 2
+text = "VOLUME      "
+vertical_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="SENSITIVITY(HBOX)2" unique_id=544977512]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="LineEdit" type="LineEdit" parent="SENSITIVITY(HBOX)2" unique_id=702469880]
 layout_mode = 2
 
 [node name="APPLY" type="Button" parent="." unique_id=1779904098]
