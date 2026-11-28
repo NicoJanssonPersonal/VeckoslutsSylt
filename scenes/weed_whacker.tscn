@@ -2,36 +2,39 @@
 
 [ext_resource type="Script" uid="uid://suedugqo3jke" path="res://scripts/tools/WeedWhacker.cs" id="1_3228r"]
 [ext_resource type="PackedScene" uid="uid://68bt8bdd362l" path="res://assets/tools/trimmer.glb" id="2_ynadw"]
+[ext_resource type="AudioStream" uid="uid://cwqlmg1w43s14" path="res://sounds/strimmer.mp3" id="3_ynadw"]
 
-[sub_resource type="CSharpScript" id="CSharpScript_1j28r"]
-script/source = "using Godot;
-using System;
+[sub_resource type="SphereShape3D" id="SphereShape3D_cbyeo"]
 
-public partial class Trimmer : Node3D
-{
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready()
-	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
-	}
-}
-"
-
-[node name="weedWhacker" type="Node3D" unique_id=291858807 node_paths=PackedStringArray("_spinyBlade", "_idleState", "_useState", "_audioStreamPlayer3D", "_animPlayer")]
+[node name="weedWhacker" type="Node3D" unique_id=291858807 node_paths=PackedStringArray("_spinyBlade", "_idleState", "_useState", "_idleSound", "_bladeArea", "_audioStreamPlayer3D", "_animPlayer")]
 script = ExtResource("1_3228r")
 _spinyBlade = NodePath("weedWhacker/trimmer2/trimmer/MAKE THIS SPIN IF USE PLS!!!")
 _idleState = NodePath("weedWhacker/trimmer2/trimmer/MAKE THIS SPIN IF USE PLS!!!/ENABLE IF IDLE!!")
 _useState = NodePath("weedWhacker/trimmer2/trimmer/MAKE THIS SPIN IF USE PLS!!!/ENABLE IF USE!!")
-_audioStreamPlayer3D = NodePath("AudioStreamPlayer3D")
+_idleSound = NodePath("idleSound")
+_bladeArea = NodePath("weedWhacker/trimmer2/trimmer/bowl/Area3D")
+_audioStreamPlayer3D = NodePath("UseSound")
 _animPlayer = NodePath("weedWhacker/AnimationPlayer")
+_damage = 10
 
 [node name="weedWhacker" parent="." unique_id=625243 instance=ExtResource("2_ynadw")]
-script = SubResource("CSharpScript_1j28r")
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=160407646]
+[node name="trimmer2" parent="weedWhacker" index="0" unique_id=597244726]
+transform = Transform3D(0.99354166, 0, 0.113467805, 0, 1, 0, -0.113467805, 0, 0.99354166, 0, 1.625, 1)
+
+[node name="trimmer" parent="weedWhacker/trimmer2" index="0" unique_id=216228476]
+transform = Transform3D(0.9995857, -0.0014523803, 0.028747201, 0.0012010551, 0.99996096, 0.008757934, -0.028758798, -0.008719778, 0.9995484, 0, -0.011747036, 0)
+
+[node name="Area3D" type="Area3D" parent="weedWhacker/trimmer2/trimmer/bowl" parent_id_path=PackedInt32Array(625243, 248848612) index="0" unique_id=379440009]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="weedWhacker/trimmer2/trimmer/bowl/Area3D" unique_id=371951111]
+shape = SubResource("SphereShape3D_cbyeo")
+
+[node name="UseSound" type="AudioStreamPlayer3D" parent="." unique_id=160407646]
+stream = ExtResource("3_ynadw")
+
+[node name="idleSound" type="AudioStreamPlayer3D" parent="." unique_id=28528605]
 
 [editable path="weedWhacker"]
