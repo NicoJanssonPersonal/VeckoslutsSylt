@@ -7,12 +7,25 @@ public partial class EnviromentAndPoisonController : Node
     [Export] private MeshInstance3D Lawn;
     [Export] private Lawn GrassMultiMesh;
     [Export] public float PatchSize { get; set; } = 8.0f;
+    [Export] public Control endscreen;
     private List<MeshInstance3D> plants = new();
     Gradient LawnGradient = new Gradient();
     Gradient poisonGradient = new Gradient();
     private ShaderMaterial lawnShaderMat;
+
+    public static bool keepPlaying = false;
+
+    public override void _ExitTree()
+	{
+		if (EventBus.Instance != null)
+		{
+			// Replace <SignalName> with the exact signal name connected to poisonDebug
+			EventBus.Instance.Poisoner -= poisonDebug;
+		}
+	}
     public override void _Ready()
     {
+        endscreen.Visible = false;
         foreach (Node child in GetChildren())
         {
             foreach (Node grandChild in child.GetChildren())
@@ -93,5 +106,12 @@ public partial class EnviromentAndPoisonController : Node
         // Update the shader's poison_amount parameter directly
         lawnShaderMat?.SetShaderParameter("poison_amount", clampedPoison);
         GrassMultiMesh?.SetPoisonAmount(clampedPoison);
+
+        if (poisionAmount >= 1 && !keepPlaying)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Visible;
+            endscreen.Visible = true;
+            GetTree().Paused = true;
+        }
     }
 }
