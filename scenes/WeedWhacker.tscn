@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://68bt8bdd362l" path="res://assets/tools/trimmer.glb" id="2_ynadw"]
 [ext_resource type="AudioStream" uid="uid://cwqlmg1w43s14" path="res://sounds/strimmer.mp3" id="3_ynadw"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_cbyeo"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_xvjw5"]
 
 [node name="weedWhacker" type="Node3D" unique_id=291858807 node_paths=PackedStringArray("_spinyBlade", "_idleState", "_useState", "_idleSound", "_bladeArea", "_audioStreamPlayer3D", "_animPlayer")]
 script = ExtResource("1_3228r")
@@ -30,7 +30,8 @@ collision_layer = 3
 collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="weedWhacker/trimmer2/trimmer/bowl/Area3D" unique_id=371951111]
-shape = SubResource("SphereShape3D_cbyeo")
+transform = Transform3D(17, 0, 0, 0, 17, 0, 0, 0, 17, -0.65165174, -0.71978605, -0.09169872)
+shape = SubResource("SphereShape3D_xvjw5")
 
 [node name="UseSound" type="AudioStreamPlayer3D" parent="." unique_id=160407646]
 stream = ExtResource("3_ynadw")
