@@ -6,11 +6,11 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_xxbxq"]
 
-[node name="Bush" type="StaticBody3D" unique_id=2012210074]
+[node name="Bush" type="StaticBody3D" unique_id=2012210074 node_paths=PackedStringArray("mmWeeds")]
 collision_layer = 2
 script = ExtResource("1_frhsh")
-MaxLife = 100
 Reward = 1.0
+mmWeeds = NodePath("MultiMeshInstance3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1886209336]
 shape = SubResource("SphereShape3D_xxbxq")

@@ -76,7 +76,7 @@ public partial class PoisonGun : Tools
 		{
 			if (result["collider"].AsGodotObject() is Weed nearbyWeed)
 			{
-				nearbyWeed.TakeDamage(_damage);
+				nearbyWeed.TakeDamageOverTime(_damage);
 			}
 		}
 	}

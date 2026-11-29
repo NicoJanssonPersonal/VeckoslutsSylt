@@ -9,7 +9,7 @@
 script = ExtResource("1_xls2p")
 _audioStreamPlayer3D = NodePath("AudioStreamPlayer3D")
 _animPlayer = NodePath("blockbench_export/AnimationPlayer")
-_damage = 10
+_damage = 50
 IsOwned = true
 
 [node name="blockbench_export" parent="." unique_id=1113410569 instance=ExtResource("2_dqa3r")]
