@@ -10,11 +10,11 @@ public partial class SuperWeedWhackerShop : Control
 	[Export] private PackedScene _storeCardScene;
     [Export] private Button _closeButton;
 
-    private Player _player;
+    private ToolInventory _inventory;
 
-    public void Initialize(Player player)
+    public void Initialize(ToolInventory inventory)
     {
-        _player = player;
+        _inventory = inventory;
         PopulateShop();
         RefreshAffordability(Gamemanager.CurrentMoney);
     }
@@ -26,6 +26,8 @@ public partial class SuperWeedWhackerShop : Control
             _closeButton.Pressed += OnClosePressed;
         }
 
+        EventBus.Instance.CurrentMoney += RefreshAffordability;
+
         RefreshAffordability(Gamemanager.CurrentMoney);
 	}
 
@@ -36,33 +38,20 @@ public partial class SuperWeedWhackerShop : Control
             child.QueueFree();
         }
 
-        if (_player?.OwnedTools == null)
+        if (_inventory?.AllTools == null)
             return;
 
-        Tools[] tools = _player.OwnedTools;
+        Tools[] tools = _inventory.AllTools;
         for (int i = 0; i < tools.Length; i++)
         {
             Tools tool = tools[i];
-            if (tool == null || tool.IsOwned || tool.ShopData == null)
+            if (tool == null || tool.ShopData == null)
                 continue;
 
             var card = _storeCardScene.Instantiate<StoreItemCard>();
             _grid.AddChild(card);
-            card.SetupCard(i, tool.ShopData, Gamemanager.CurrentMoney);
-            card.Purchased += OnToolPurchased;
+            card.SetupCard(i, tool.ShopData, Gamemanager.CurrentMoney, tool.IsOwned);
         }
-    }
-
-    private void OnToolPurchased(int toolIndex)
-    {
-        if (_player == null || !GodotObject.IsInstanceValid(_player))
-            return;
-
-        _player.UnlockTool(toolIndex);
-        _player.SelectTool(toolIndex);
-
-        PopulateShop();
-        RefreshAffordability(Gamemanager.CurrentMoney);
     }
 
     public void RefreshAffordability(float money)
@@ -80,4 +69,12 @@ public partial class SuperWeedWhackerShop : Control
     {
         EmitSignal(SignalName.Closed);
     }
+
+    public override void _ExitTree()
+	{
+		if (EventBus.Instance != null)
+		{
+			EventBus.Instance.CurrentMoney -= RefreshAffordability;
+		}
+	}
 }

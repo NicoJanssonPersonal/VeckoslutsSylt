@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bww32p1nbu80u" path="res://scripts/Player.cs" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://b0frlo2iug7e5" path="res://scenes/handTool.tscn" id="2_g2els"]
+[ext_resource type="Script" uid="uid://bgdpyg686s3ai" path="res://scripts/tools/ToolInventory.cs" id="2_y4r1p"]
 [ext_resource type="PackedScene" uid="uid://d7hnpkousbb1" path="res://scenes/sax.tscn" id="3_qlg0r"]
 [ext_resource type="Resource" uid="uid://bkj33mq3tutwk" path="res://scripts/tools/hand_shop_data.tres" id="3_smehm"]
 [ext_resource type="PackedScene" uid="uid://dncbgtacdf1og" path="res://scenes/scythe.tscn" id="4_tuyoq"]
@@ -16,9 +17,9 @@
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cbyeo"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1521399822 node_paths=PackedStringArray("_rayCast")]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1521399822 node_paths=PackedStringArray("Inventory")]
 script = ExtResource("1_4flbx")
-_rayCast = NodePath("HEAD/Camera3D/RayCast3D")
+Inventory = NodePath("HEAD/Camera3D/RayCast3D")
 
 [node name="HEAD" type="Node3D" parent="." unique_id=557298017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -29,6 +30,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58134985, -0.036718965)
 [node name="RayCast3D" type="RayCast3D" parent="HEAD/Camera3D" unique_id=1674448134]
 target_position = Vector3(0, 0, -10)
 collision_mask = 3
+script = ExtResource("2_y4r1p")
 
 [node name="HandTool" parent="HEAD/Camera3D/RayCast3D" unique_id=1960500986 instance=ExtResource("2_g2els")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49649596, -0.3778087, -0.80246073)

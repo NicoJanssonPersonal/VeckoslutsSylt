@@ -19,12 +19,7 @@ public partial class Player : CharacterBody3D
 	private float _standHeadY;
 	private float _crouchHeadY;
 	private bool _isCrouching = false;
-    [Export] private RayCast3D _rayCast {get; set;}
-    private Tools[] _tools;
-    private Tools _currentTool;
-    private int _currentToolIndex;
-
-    public Tools[] OwnedTools {get; private set; }
+    [Export] public ToolInventory Inventory {get; set;} 
 
     private PackedScene _shopScene = GD.Load<PackedScene>("res://scenes/super_weed_whacker_shop.tscn");
     private SuperWeedWhackerShop _activeShop;
@@ -35,7 +30,7 @@ public partial class Player : CharacterBody3D
             return;
         _activeShop = _shopScene.Instantiate<SuperWeedWhackerShop>();
         _activeShop.Closed += CloseShop;
-        _activeShop.Initialize(this);
+        _activeShop.Initialize(Inventory);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         GetTree().CurrentScene.AddChild(_activeShop);
     }
@@ -53,40 +48,7 @@ public partial class Player : CharacterBody3D
         {
             Input.MouseMode = Input.MouseModeEnum.Captured;
         }
-    }
-    
-    public void SelectTool(int index)
-    {
-        SetTool(index);
-    }
-
-    public void UnlockTool(int index)
-    {
-        if (_tools == null || index < 0 || index >= _tools.Length)
-            return;
-
-        _tools[index].Unlock();
-    }
-
-    private void CycleTool(int step)
-    {
-        if (_tools == null || _tools.Length == 0)
-            return;
-
-        int count = _tools.Length;
-        int candidate = _currentToolIndex;
-
-        for (int i = 0; i < count; i++)
-        {
-            candidate = ((candidate + step) % count + count) % count;
-            if (_tools[candidate].IsOwned)
-            {
-                _currentToolIndex = candidate;
-                SetTool(_currentToolIndex);
-                return;
-            }
-        }
-    }
+    } 
 
     public override void _Ready()
 	{
@@ -101,19 +63,7 @@ public partial class Player : CharacterBody3D
 
 		_cam.Current = true;
 		Input.MouseMode = Input.MouseModeEnum.Captured; 
-
-        _tools = _rayCast.GetChildren().OfType<Tools>().ToArray();
-        OwnedTools = _tools;
-        _currentToolIndex = 0;
-        if (_tools.Length > 0 && !_tools[_currentToolIndex].IsOwned)
-        {
-            CycleTool(1);
-        }
-        else
-        {
-            SetTool(_currentToolIndex);
-        }
-	}
+    }
 
 	public override void _PhysicsProcess(double delta)
 	{
@@ -134,11 +84,11 @@ public partial class Player : CharacterBody3D
 		}
 		if (Input.IsActionJustPressed("action"))
 		{
-			_currentTool.useTool();
+			Inventory.UseCurrent();
 		}	
 		if (Input.IsActionJustReleased("action"))
 		{
-			_currentTool.stopUsingTool();
+			Inventory.StopUsingCurrent();
 		}
 		if (Input.IsActionJustPressed("crouch"))
 		{
@@ -226,23 +176,12 @@ public partial class Player : CharacterBody3D
         {
             if (mouseEvent.ButtonIndex == MouseButton.WheelUp)
             {
-                CycleTool(1); 
+                Inventory.Cycle(1);
             }
             else if (mouseEvent.ButtonIndex == MouseButton.WheelDown)
             {
-                CycleTool(-1);   
+                Inventory.Cycle(1);
             }
         }
-    }
-
-    public void SetTool(int index)
-    {
-        if (index < 0 || index >= _tools.Length)
-            return;
-
-        for (int i = 0; i < _tools.Length; i++)
-            _tools[i].Visible = (i == index);
-
-        _currentTool = _tools[index];
     }
 }

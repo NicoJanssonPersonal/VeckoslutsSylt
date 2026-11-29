@@ -14,7 +14,10 @@ public partial class EventBus : Node
     public delegate void ReOpenMainMenuEventHandler();
 
     [Signal]
-    public delegate void currentMoneyEventHandler(float money);
+    public delegate void CurrentMoneyEventHandler(float money);
+
+    [Signal]
+    public delegate void ToolPurchasedEventHandler(int toolIndex);
     
     
     public override void _EnterTree()
