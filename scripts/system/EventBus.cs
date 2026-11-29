@@ -18,6 +18,9 @@ public partial class EventBus : Node
 
     [Signal]
     public delegate void ToolPurchasedEventHandler(int toolIndex);
+
+    [Signal]
+    public delegate void PoisonerEventHandler(float poisonLevel);
     
     
     public override void _EnterTree()
