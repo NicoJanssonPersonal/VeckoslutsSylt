@@ -22,7 +22,8 @@ public partial class EventBus : Node
     [Signal]
     public delegate void PoisonerEventHandler(float poisonLevel);
     
-    
+    [Signal]
+    public delegate void PoopLandedEventHandler(Vector3 PoopPos, int FertilazationAmount);
     public override void _EnterTree()
     {
         Instance = this;

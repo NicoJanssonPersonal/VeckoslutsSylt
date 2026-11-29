@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://0ccfk5dhmn03" path="res://assets/environment/house_0.png" id="10_jhx03"]
 [ext_resource type="PackedScene" uid="uid://c5bxqpalgv7rc" path="res://scenes/enviroment.tscn" id="13_jhx03"]
 [ext_resource type="PackedScene" uid="uid://dsi0wj2kuijf1" path="res://assets/environment/houseNeighbor.glb" id="14_o8fc1"]
+[ext_resource type="Script" uid="uid://uigeinjesenl" path="res://scripts/BajsKastarn.cs" id="14_xo05s"]
+[ext_resource type="PackedScene" uid="uid://boo4b233oe6uy" path="res://assets/environment/bajskorv.glb" id="15_dss4m"]
 
 [sub_resource type="Resource" id="Resource_7r4gi"]
 script = ExtResource("2_7r4gi")
@@ -201,4 +203,13 @@ shape = SubResource("BoxShape3D_xxbxq")
 
 [node name="Enviroment" parent="." unique_id=407063512 instance=ExtResource("13_jhx03")]
 
+[node name="bajsKastarn" type="Node3D" parent="." unique_id=364378977 node_paths=PackedStringArray("poopTargetArea", "poops")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.652388, -4.7683716e-07, -10.883386)
+script = ExtResource("14_xo05s")
+poopTargetArea = NodePath("../SpawnArea")
+poops = [NodePath("blockbench_export/bajsplupp"), NodePath("blockbench_export/bajsboll"), NodePath("blockbench_export/bajskorv")]
+
+[node name="blockbench_export" parent="bajsKastarn" unique_id=1394061779 instance=ExtResource("15_dss4m")]
+
 [editable path="PlayArea/HOUSEStaticBody3D2/blockbench_export"]
+[editable path="bajsKastarn/blockbench_export"]

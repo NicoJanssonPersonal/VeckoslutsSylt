@@ -25,8 +25,15 @@ public partial class WeedSpawner : Node
         }
         _spawnTimer.Timeout += SpawnObject;
         _spawnTimer.Start();
+
+        EventBus.Instance.PoopLanded += FertilizeGround;
     }
 
+    private void FertilizeGround(Vector3 ladningPos, int poopSize)
+    {
+        // poopSize 1-3
+        GD.Print(ladningPos, poopSize);
+    }
     public PackedScene SpawnRandom()
     {
         if (Table == null)
