@@ -229,7 +229,7 @@ public partial class WeedSpawner : Node
         instance.Rotation = new Vector3(0f, _rng.Randf() * Mathf.Tau, 0f);
 
         float targetScale = _rng.RandfRange(0.8f, 2.0f);
-        instance.Scale = Vector3.Zero;
+        instance.Scale = Vector3.One * 0.01f;
         Tween tween = instance.CreateTween();
         tween.TweenProperty(instance, "scale", new Vector3(targetScale, targetScale, targetScale), 0.25f)
              .SetTrans(Tween.TransitionType.Back)

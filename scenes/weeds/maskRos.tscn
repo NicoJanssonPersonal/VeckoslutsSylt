@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c26t02yivfhei"]
+
+[ext_resource type="Script" uid="uid://kdwah8f3m0m0" path="res://scripts/weeds/Weed.cs" id="1_tv2b5"]
+[ext_resource type="PackedScene" uid="uid://cqujubaiplldf" path="res://assets/weeds/maskros.glb" id="2_p12c2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxbxq"]
+
+[node name="MaskRos" type="StaticBody3D" unique_id=718407764 node_paths=PackedStringArray("weed")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_tv2b5")
+MaxLife = 20.0
+Reward = 0.5
+weed = NodePath("maskros_mesh/maskros/stem")
+
+[node name="maskros_mesh" parent="." unique_id=1774253817 instance=ExtResource("2_p12c2")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=987107460]
+transform = Transform3D(0.365, 0, 0, 0, 0.365, 0, 0, 0, 0.365, 0, 0.21584904, 0)
+shape = SubResource("CapsuleShape3D_xxbxq")
+
+[editable path="maskros_mesh"]

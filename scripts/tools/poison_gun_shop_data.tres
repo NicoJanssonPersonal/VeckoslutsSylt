@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ToolShopData" format=3 uid="uid://dcfc043cu8ibu"]
+
+[ext_resource type="Script" uid="uid://broqjsdc8hs8d" path="res://scripts/tools/ToolShopData.cs" id="1_i21fr"]
+
+[resource]
+script = ExtResource("1_i21fr")
+Title = "Poison gun"
+Description = "This poison gun kills EVERYTHING, it's the best you can get."
+Stats = "10 Dps
+No action"
+Cost = 50.0
+IconPath = "uid://bgerjfof2ik77"
+metadata/_custom_type_script = "uid://broqjsdc8hs8d"

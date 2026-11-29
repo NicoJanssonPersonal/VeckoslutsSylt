@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://jfgjukp6b33c" path="res://scenes/weeds/bush.tscn" id="3_k0juu"]
 [ext_resource type="Script" uid="uid://bkfs6rtggmpp2" path="res://scripts/system/Gamemanager.cs" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://b5f6mc6fjgmw4" path="res://scenes/UI.tscn" id="5_i7141"]
+[ext_resource type="PackedScene" uid="uid://cqujubaiplldf" path="res://assets/weeds/maskros.glb" id="5_o8fc1"]
 [ext_resource type="PackedScene" uid="uid://c5bxqpalgv7rc" path="res://scenes/enviroment.tscn" id="13_jhx03"]
 [ext_resource type="PackedScene" uid="uid://dsi0wj2kuijf1" path="res://assets/environment/houseNeighbor.glb" id="14_o8fc1"]
 [ext_resource type="Script" uid="uid://uigeinjesenl" path="res://scripts/BajsKastarn.cs" id="14_xo05s"]
@@ -17,18 +18,23 @@
 [sub_resource type="Resource" id="Resource_7r4gi"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("3_k0juu")
-Chance = 0.18
+Chance = 0.11
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
 
 [sub_resource type="Resource" id="Resource_w7kh3"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("2_4wyf3")
-Chance = 0.82
+Chance = 0.7982001
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
+
+[sub_resource type="Resource" id="Resource_xo05s"]
+script = ExtResource("2_7r4gi")
+Scene = ExtResource("5_o8fc1")
+Chance = 0.09179993
 
 [sub_resource type="Resource" id="Resource_4mrxx"]
 script = ExtResource("2_i7141")
-Entries = Array[ExtResource("2_7r4gi")]([SubResource("Resource_7r4gi"), SubResource("Resource_w7kh3")])
+Entries = Array[ExtResource("2_7r4gi")]([SubResource("Resource_7r4gi"), SubResource("Resource_w7kh3"), SubResource("Resource_xo05s")])
 metadata/_custom_type_script = "uid://bmharn13hot3y"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q2qqt"]
@@ -124,10 +130,10 @@ maxWaitTime = 20
 [node name="shed" parent="." unique_id=1828779972 instance=ExtResource("16_dss4m")]
 transform = Transform3D(0.72053254, 0, 0.69342124, 0, 1, 0, -0.69342124, 0, 0.72053254, 6.4798136, -0.030214012, 3.200184)
 
-[node name="shed2" parent="shed" index="0" unique_id=1569509407]
+[node name="shed2" parent="shed" index="0" unique_id=522345566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12499976, 0.07502988, -1.4375)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="shed/shed2/shed" parent_id_path=PackedInt32Array(1828779972, 1515748133) index="0" unique_id=2133688483]
+[node name="StaticBody3D" type="StaticBody3D" parent="shed/shed2/shed" parent_id_path=PackedInt32Array(1828779972, 83116352) index="0" unique_id=2133688483]
 collision_layer = 3
 collision_mask = 3
 

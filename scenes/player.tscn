@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://c83jp3elebwdf" path="res://scripts/tools/scythe_shop_data.tres" id="7_y4r1p"]
 [ext_resource type="Resource" uid="uid://ck26qyunn2aw6" path="res://scripts/tools/weed_whacker_shop_data.tres" id="9_ur7pv"]
 [ext_resource type="PackedScene" uid="uid://ci1psb4thyjxo" path="res://scenes/poison_gun.tscn" id="11_d2wvv"]
+[ext_resource type="Resource" uid="uid://dcfc043cu8ibu" path="res://scripts/tools/poison_gun_shop_data.tres" id="12_3v2ag"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abqvh"]
 
@@ -57,6 +58,7 @@ ShopData = ExtResource("9_ur7pv")
 
 [node name="poisonGun" parent="HEAD/Camera3D/RayCast3D" unique_id=1451957141 instance=ExtResource("11_d2wvv")]
 transform = Transform3D(-0.032962106, 0, 0.14633352, 0, 0.14999999, 0, -0.14633352, 0, -0.032962106, 0.22521913, -0.18008947, -0.305522)
+ShopData = ExtResource("12_3v2ag")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

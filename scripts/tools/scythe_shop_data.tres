@@ -6,7 +6,8 @@
 script = ExtResource("1_cbbib")
 Title = "Scythe"
 Description = "The scythe cuts multiple weeds at once."
-Stats = "30 Damage\\n 2s action time"
+Stats = "30 Damage
+2s action time"
 Cost = 25.0
 IconPath = "uid://b3odjwohyp150"
 metadata/_custom_type_script = "uid://broqjsdc8hs8d"
