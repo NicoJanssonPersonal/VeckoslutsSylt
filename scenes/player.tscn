@@ -32,7 +32,6 @@ collision_mask = 3
 
 [node name="HandTool" parent="HEAD/Camera3D/RayCast3D" unique_id=1960500986 instance=ExtResource("2_g2els")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49649596, -0.3778087, -0.80246073)
-visible = false
 IsOwned = true
 ShopData = ExtResource("3_smehm")
 
@@ -49,6 +48,7 @@ ShopData = ExtResource("7_y4r1p")
 
 [node name="weedWhacker" parent="HEAD/Camera3D/RayCast3D" unique_id=291858807 instance=ExtResource("5_qlg0r")]
 transform = Transform3D(0.9472788, -3.686237e-09, 0.32041082, 0.252711, 0.6147666, -0.74712753, -0.19697787, 0.7887092, 0.5823554, 0.09404853, -2.1521695, -1.6910702)
+visible = false
 ShopData = ExtResource("9_ur7pv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]
