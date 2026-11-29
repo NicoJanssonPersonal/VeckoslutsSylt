@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cu0hrfossjbdj" path="res://scripts/tools/PoisonGun.cs" id="1_xls2p"]
 [ext_resource type="PackedScene" uid="uid://cjjwxigaf663u" path="res://assets/tools/poison.glb" id="2_dqa3r"]
+[ext_resource type="AudioStream" uid="uid://c0a3r1h0t7d80" path="res://sounds/spray.mp3" id="3_dqa3r"]
 
 [sub_resource type="Curve" id="Curve_iy55g"]
 _data = [Vector2(0, 0.6067416), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -72,5 +73,6 @@ process_material = SubResource("ParticleProcessMaterial_cbyeo")
 draw_pass_1 = SubResource("QuadMesh_umx8v")
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1250740768]
+stream = ExtResource("3_dqa3r")
 
 [editable path="blockbench_export"]

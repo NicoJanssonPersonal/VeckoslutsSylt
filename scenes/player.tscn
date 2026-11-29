@@ -19,6 +19,7 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_cbyeo"]
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1521399822 node_paths=PackedStringArray("Inventory")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_4flbx")
 Inventory = NodePath("HEAD/Camera3D/RayCast3D")
 
@@ -63,6 +64,5 @@ shape = SubResource("CapsuleShape3D_abqvh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=810584344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-visible = false
 material_override = SubResource("StandardMaterial3D_4flbx")
 mesh = SubResource("CapsuleMesh_cbyeo")
