@@ -6,7 +6,7 @@ public partial class EnviromentAndPoisonController : Node
 {
     [Export] private MeshInstance3D Lawn;
     [Export] private Lawn GrassMultiMesh;
-    [Export] public float PatchSize {get; set;} = 8.0f;
+    [Export] public float PatchSize { get; set; } = 8.0f;
     private List<MeshInstance3D> plants = new();
     Gradient LawnGradient = new Gradient();
     Gradient poisonGradient = new Gradient();
@@ -19,11 +19,15 @@ public partial class EnviromentAndPoisonController : Node
             {
                 foreach (Node grandGrandChild in grandChild.GetChildren())
                 {
-                    if (grandGrandChild is MeshInstance3D bushNode &&
-                        bushNode.Name.ToString().StartsWith("bush", StringComparison.OrdinalIgnoreCase))
+                    if (grandGrandChild is MeshInstance3D bushNode && bushNode.Name.ToString().StartsWith("bush", StringComparison.OrdinalIgnoreCase))
                     {
                         //GD.Print($"Found: {bushNode.Name} inside {grandChild.Name}");
                         plants.Add(bushNode);
+                    }
+                    if (grandGrandChild is MeshInstance3D hedgeNode && hedgeNode.Name.ToString().StartsWith("hedge", StringComparison.OrdinalIgnoreCase))
+                    {
+                        GD.Print($"Found: {hedgeNode.Name} inside {grandChild.Name}");
+                        plants.Add(hedgeNode);
                     }
                 }
             }
@@ -59,7 +63,7 @@ public partial class EnviromentAndPoisonController : Node
         Lawn.MaterialOverride = lawnShaderMat;
 
         GrassMultiMesh?.SetupGradient(gradientTex);
-        GrassMultiMesh?.SetPatchSize(PatchSize); 
+        GrassMultiMesh?.SetPatchSize(PatchSize);
 
         //GD.Print($"Total bushes found: {plants.Count}");
         PoisionEnviroment(0.5f);

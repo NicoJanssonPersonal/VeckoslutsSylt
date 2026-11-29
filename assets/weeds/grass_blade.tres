@@ -5,7 +5,7 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywchj"]
 resource_name = "Material_0"
 cull_mode = 2
-albedo_color = Color(0, 0.54901963, 0.15294118, 1)
+albedo_color = Color(1.353256, 1.353256, 1.353256, 1)
 albedo_texture = ExtResource("1_6u8jb")
 metallic_specular = 0.0
 texture_filter = 2

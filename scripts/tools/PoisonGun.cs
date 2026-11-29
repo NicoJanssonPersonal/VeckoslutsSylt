@@ -5,7 +5,7 @@ public partial class PoisonGun : Tools
 {
 	[Export] private float _hitInterval = 0.05f;
 	[Export] private float _sprayRadius = 1.5f;
-
+	[Export] private GpuParticles3D _sprayParticles;
 	private bool _inUse = false;
 	private float _hitTimer = 0f;
 	private SphereShape3D _sprayShape;
@@ -32,6 +32,8 @@ public partial class PoisonGun : Tools
 		_inUse = true;
 		_hitTimer = 0f;
 
+		if (_sprayParticles != null) _sprayParticles.Emitting = true;
+
 		_animPlayer.SpeedScale = 1f;
 		_animPlayer.Play("use");
 		_audioStreamPlayer3D.Play();
@@ -42,6 +44,8 @@ public partial class PoisonGun : Tools
 		if (!_inUse) return;
 
 		_inUse = false;
+		if (_sprayParticles != null) _sprayParticles.Emitting = false;
+
 		_animPlayer.Stop();
 		_audioStreamPlayer3D.Stop();
 	}
@@ -76,7 +80,7 @@ public partial class PoisonGun : Tools
 		{
 			if (result["collider"].AsGodotObject() is Weed nearbyWeed)
 			{
-				nearbyWeed.TakeDamage(_damage);
+				nearbyWeed.TakeDamageOverTime(_damage);
 			}
 		}
 	}
