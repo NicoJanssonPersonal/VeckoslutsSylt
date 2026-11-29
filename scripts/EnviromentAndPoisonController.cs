@@ -26,7 +26,7 @@ public partial class EnviromentAndPoisonController : Node
                     }
                     if (grandGrandChild is MeshInstance3D hedgeNode && hedgeNode.Name.ToString().StartsWith("hedge", StringComparison.OrdinalIgnoreCase))
                     {
-                        GD.Print($"Found: {hedgeNode.Name} inside {grandChild.Name}");
+                        //GD.Print($"Found: {hedgeNode.Name} inside {grandChild.Name}");
                         plants.Add(hedgeNode);
                     }
                 }
@@ -66,7 +66,7 @@ public partial class EnviromentAndPoisonController : Node
         GrassMultiMesh?.SetPatchSize(PatchSize);
 
         //GD.Print($"Total bushes found: {plants.Count}");
-        PoisionEnviroment(0.5f);
+        PoisionEnviroment(0f);
     }
     private float currentPoisonLevel = 0;
     private void poisonDebug(float poisonLevel)

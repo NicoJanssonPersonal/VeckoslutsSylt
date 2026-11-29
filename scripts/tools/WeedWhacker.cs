@@ -25,6 +25,7 @@ public partial class WeedWhacker : Tools
 
 	public override void useTool()
 	{
+		base.useTool();
 		// Since your player script likely calls useTool() continuously while holding the button,
 		// this guard starts the spin-up once and lets _PhysicsProcess handle the continuous damage.
 		if (_inUse) return;

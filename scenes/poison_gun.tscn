@@ -59,6 +59,7 @@ _sprayParticles = NodePath("blockbench_export/poisonGun/tip2/tip/GPUParticles3D"
 _audioStreamPlayer3D = NodePath("AudioStreamPlayer3D")
 _animPlayer = NodePath("blockbench_export/AnimationPlayer")
 _damage = 50
+_enviromentDamage = 100.0
 IsOwned = true
 
 [node name="blockbench_export" parent="." unique_id=1113410569 instance=ExtResource("2_dqa3r")]
