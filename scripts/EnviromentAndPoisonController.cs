@@ -5,6 +5,8 @@ using System.Collections.Generic;
 public partial class EnviromentAndPoisonController : Node
 {
     [Export] private MeshInstance3D Lawn;
+    [Export] private Lawn GrassMultiMesh;
+    [Export] public float PatchSize {get; set;} = 8.0f;
     private List<MeshInstance3D> plants = new();
     Gradient LawnGradient = new Gradient();
     Gradient poisonGradient = new Gradient();
@@ -50,12 +52,14 @@ public partial class EnviromentAndPoisonController : Node
         var gradientTex = new GradientTexture1D();
         gradientTex.Gradient = LawnGradient;
 
-        // Assign the ShaderMaterial to Lawn
         lawnShaderMat = new ShaderMaterial();
         lawnShaderMat.Shader = GD.Load<Shader>("res://shaders/lawnShader.gdshader");
-        lawnShaderMat.SetShaderParameter("noise_tex", noiseTex);
         lawnShaderMat.SetShaderParameter("lawn_gradient", gradientTex);
+        lawnShaderMat.SetShaderParameter("patch_size", PatchSize);
         Lawn.MaterialOverride = lawnShaderMat;
+
+        GrassMultiMesh?.SetupGradient(gradientTex);
+        GrassMultiMesh?.SetPatchSize(PatchSize); 
 
         //GD.Print($"Total bushes found: {plants.Count}");
         PoisionEnviroment(0.5f);
@@ -84,5 +88,6 @@ public partial class EnviromentAndPoisonController : Node
 
         // Update the shader's poison_amount parameter directly
         lawnShaderMat?.SetShaderParameter("poison_amount", clampedPoison);
+        GrassMultiMesh?.SetPoisonAmount(clampedPoison);
     }
 }

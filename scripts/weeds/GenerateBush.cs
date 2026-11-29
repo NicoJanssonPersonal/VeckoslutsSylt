@@ -49,8 +49,8 @@ public partial class GenerateBush : MultiMeshInstance3D
             float dist = Mathf.Sqrt(GD.Randf()) * BushRadius;
             var pos = new Vector3(Mathf.Cos(angle) * dist, 0.0f, Mathf.Sin(angle) * dist);
 
-            float tiltX = (float)GD.RandRange(-TiltAmount * 0.5, TiltAmount);
-            float tiltZ = (float)GD.RandRange(-TiltAmount * 0.5, TiltAmount) * 0.5f;
+            float tiltX = (float)GD.RandRange(-TiltAmount, TiltAmount);
+            float tiltZ = (float)GD.RandRange(-TiltAmount, TiltAmount);
             var basis = Basis.FromEuler(new Vector3(tiltX, GD.Randf() * Mathf.Tau, tiltZ));
             
             basis = basis.Scaled(Vector3.One * (float)GD.RandRange(0.8, 1.3));
