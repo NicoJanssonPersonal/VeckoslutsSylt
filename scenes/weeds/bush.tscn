@@ -18,6 +18,6 @@ shape = SubResource("SphereShape3D_xxbxq")
 [node name="MultiMeshInstance3D" type="MultiMeshInstance3D" parent="." unique_id=1731732791]
 script = ExtResource("2_ccn1i")
 BladeMesh = ExtResource("3_4kofy")
-BladeCount = 6
-BushRadius = 0.065
-TiltAmount = 0.4
+BladeCount = 30
+BushRadius = 0.3
+TiltAmount = 0.5

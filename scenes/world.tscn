@@ -182,7 +182,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.999445, 0, 3.0126371)
 [node name="blockbench_export" parent="PlayArea/HOUSEStaticBody3D2" unique_id=1684592940 instance=ExtResource("7_4mrxx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1195128, -15.213434)
 
-[node name="house" parent="PlayArea/HOUSEStaticBody3D2/blockbench_export" index="0" unique_id=1855029170]
+[node name="house" parent="PlayArea/HOUSEStaticBody3D2/blockbench_export" index="0" unique_id=981960559]
 mesh = SubResource("ArrayMesh_jhx03")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/HOUSEStaticBody3D2" unique_id=1118660589]
@@ -196,7 +196,7 @@ uiManager = NodePath("../CharacterBody3D/Control")
 [node name="SpawnArea" type="Area3D" parent="." unique_id=790466267]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpawnArea" unique_id=672360931]
-transform = Transform3D(22.975225, 0, 0, 0, 2.935905, 0, 0, 0, 20.836172, 0.12127566, 1.5172057, -1.3318412)
+transform = Transform3D(23.475, 0, 0, 0, 3, 0, 0, 0, 21.29, 0.12127566, 1.5172057, -1.3318412)
 shape = SubResource("BoxShape3D_xxbxq")
 
 [node name="Enviroment" parent="." unique_id=407063512 instance=ExtResource("13_jhx03")]
