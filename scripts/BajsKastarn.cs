@@ -7,6 +7,8 @@ public partial class BajsKastarn : Node3D
 	[Export] private MeshInstance3D[] poops;
 	[Export] private float throwDuration = 1.0f;
 	[Export] private float arcHeight = 4.0f;
+    [Export] private int minWaitTime = 10;
+    [Export] private int maxWaitTime = 60;
 
 	public override void _Ready()
 	{
@@ -17,7 +19,7 @@ public partial class BajsKastarn : Node3D
 	{
 		while (IsInsideTree())
 		{
-			float waitTime = (float)GD.RandRange(10, 90);
+			float waitTime = (float)GD.RandRange(minWaitTime, maxWaitTime);
 			await ToSignal(GetTree().CreateTimer(waitTime), SceneTreeTimer.SignalName.Timeout);
 
 			if (!IsInsideTree()) return;

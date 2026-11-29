@@ -97,6 +97,9 @@ size = Vector3(13.062775, 9.197144, 8.7265625)
 script = ExtResource("1_nnsk1")
 Table = SubResource("Resource_4mrxx")
 SpawnShape = NodePath("SpawnArea/CollisionShape3D")
+BaseWeedsPerSecond = 1.0
+MaxActivePatches = 20
+FertilizeRadiusBonusPerSize = 1.0
 
 [node name="blockbench_export3" parent="." unique_id=2081123675 instance=ExtResource("14_o8fc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.34626, 0, -13.880536)
@@ -208,6 +211,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.652388, -4.7683716e-07, -
 script = ExtResource("14_xo05s")
 poopTargetArea = NodePath("../SpawnArea")
 poops = [NodePath("blockbench_export/bajsplupp"), NodePath("blockbench_export/bajsboll"), NodePath("blockbench_export/bajskorv")]
+maxWaitTime = 20
 
 [node name="blockbench_export" parent="bajsKastarn" unique_id=1394061779 instance=ExtResource("15_dss4m")]
 
