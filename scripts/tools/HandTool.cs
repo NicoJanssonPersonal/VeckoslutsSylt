@@ -10,6 +10,7 @@ public partial class HandTool : Tools
 	}
 	public override void useTool()
 	{
+		base.useTool();
 		if (_isPickingUp)
 			return;
 

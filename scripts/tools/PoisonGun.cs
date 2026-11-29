@@ -27,6 +27,7 @@ public partial class PoisonGun : Tools
 
 	public override void useTool()
 	{
+		base.useTool();
 		if (_inUse) return;
 
 		_inUse = true;

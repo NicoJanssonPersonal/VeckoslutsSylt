@@ -11,6 +11,7 @@ public partial class Scythe : Tools
 
 	public override void useTool()
 	{
+		base.useTool();
 		if (_isPickingUp)
 			return;
 

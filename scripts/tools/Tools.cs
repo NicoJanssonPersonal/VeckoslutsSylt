@@ -8,6 +8,7 @@ public partial class Tools : Node3D
     [Export] protected AnimationPlayer _animPlayer;
     protected bool _isPickingUp = false;
     [Export] protected int _damage;
+    [Export] protected float _enviromentDamage;
     [Export] public bool IsOwned { get; set; }
     [Export] public ToolShopData ShopData { get; set; }
 
@@ -30,7 +31,10 @@ public partial class Tools : Node3D
     {
         IsOwned = true;
     }
-    public virtual void useTool() {}
+    public virtual void useTool()
+    {
+        EventBus.Instance.EmitSignal(EventBus.SignalName.Poisoner, _enviromentDamage/30000);
+    }
     public virtual void stopUsingTool(){}
 
 }
