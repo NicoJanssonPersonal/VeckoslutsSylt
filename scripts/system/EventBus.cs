@@ -24,6 +24,9 @@ public partial class EventBus : Node
     
     [Signal]
     public delegate void PoopLandedEventHandler(Vector3 PoopPos, int FertilazationAmount);
+
+    [Signal]
+    public delegate void TotalMoneyEarntAndWeedsCutEventHandler(float money, int weedsCut);
     public override void _EnterTree()
     {
         Instance = this;

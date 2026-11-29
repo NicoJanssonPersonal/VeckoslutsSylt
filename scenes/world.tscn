@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://boo4b233oe6uy" path="res://assets/environment/bajskorv.glb" id="15_dss4m"]
 [ext_resource type="PackedScene" uid="uid://fepghqhlc2lu" path="res://scenes/OldMan.tscn" id="15_xo05s"]
 [ext_resource type="PackedScene" uid="uid://dwk5xkq616qqh" path="res://assets/environment/shed.glb" id="16_dss4m"]
+[ext_resource type="PackedScene" uid="uid://dhxdkgixaeqmu" path="res://scenes/endscreen.tscn" id="18_lakw3"]
 
 [sub_resource type="Resource" id="Resource_7r4gi"]
 script = ExtResource("2_7r4gi")
@@ -130,7 +131,8 @@ uiManager = NodePath("../CharacterBody3D/Control")
 transform = Transform3D(23.475, 0, 0, 0, 3, 0, 0, 0, 21.29, 0.12127566, 1.5172057, -1.3318412)
 shape = SubResource("BoxShape3D_xxbxq")
 
-[node name="Enviroment" parent="." unique_id=407063512 instance=ExtResource("13_jhx03")]
+[node name="Enviroment" parent="." unique_id=407063512 node_paths=PackedStringArray("endscreen") instance=ExtResource("13_jhx03")]
+endscreen = NodePath("../ENDSCREEN")
 
 [node name="bajsKastarn" type="Node3D" parent="." unique_id=364378977 node_paths=PackedStringArray("poopTargetArea", "poops")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.652388, -4.7683716e-07, -10.883386)
@@ -145,10 +147,10 @@ maxWaitTime = 90
 [node name="shed" parent="." unique_id=1828779972 instance=ExtResource("16_dss4m")]
 transform = Transform3D(0.72053254, 0, 0.69342124, 0, 1, 0, -0.69342124, 0, 0.72053254, 6.4798136, -0.030214012, 3.200184)
 
-[node name="shed2" parent="shed" index="0" unique_id=522345566]
+[node name="shed2" parent="shed" index="0" unique_id=1569509407]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12499976, 0.07502988, -1.4375)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="shed/shed2/shed" parent_id_path=PackedInt32Array(1828779972, 83116352) index="0" unique_id=2133688483]
+[node name="StaticBody3D" type="StaticBody3D" parent="shed/shed2/shed" parent_id_path=PackedInt32Array(1828779972, 1515748133) index="0" unique_id=2133688483]
 collision_layer = 3
 collision_mask = 3
 
@@ -164,6 +166,9 @@ shape = SubResource("ConcavePolygonShape3D_jhx03")
 
 [node name="OldMan" parent="." unique_id=1854916432 instance=ExtResource("15_xo05s")]
 transform = Transform3D(0.28288278, 0, 0.9591545, 0, 1, 0, -0.9591545, 0, 0.28288278, 5.1240907, 0, 0)
+
+[node name="ENDSCREEN" parent="." unique_id=326152872 instance=ExtResource("18_lakw3")]
+visible = false
 
 [editable path="bajsKastarn/blockbench_export"]
 [editable path="shed"]

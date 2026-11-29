@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://dhxdkgixaeqmu"]
+
+[ext_resource type="Script" uid="uid://b24dudrsxqneb" path="res://scripts/Endscreen.cs" id="1_dt0yg"]
+
+[node name="ENDSCREEN" type="Control" unique_id=326152872 node_paths=PackedStringArray("weedsCleared", "cashEarned", "quitButton", "keepPlayingButton", "restartButton")]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dt0yg")
+weedsCleared = NodePath("CanvasLayer/VBoxContainer/WeedsCleared")
+cashEarned = NodePath("CanvasLayer/VBoxContainer/CashEarned")
+quitButton = NodePath("CanvasLayer/HBoxContainer/Quit")
+keepPlayingButton = NodePath("CanvasLayer/HBoxContainer/Keep Playing")
+restartButton = NodePath("CanvasLayer/HBoxContainer/Restart")
+
+[node name="CanvasLayer" type="VBoxContainer" parent="." unique_id=696554719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -296.5
+offset_top = -124.0
+offset_right = 296.5
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EndOfDemo" type="Label" parent="CanvasLayer" unique_id=1138741803]
+layout_mode = 2
+theme_override_font_sizes/font_size = 96
+text = "End of Demo"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1470492081]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Thank you for playing our game :D"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=978285320]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="WeedsCleared" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=588683634]
+layout_mode = 2
+text = "Weeds Cleared: "
+horizontal_alignment = 1
+
+[node name="CashEarned" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1901464670]
+layout_mode = 2
+text = "Cash Earned: "
+horizontal_alignment = 1
+
+[node name="PoopsEndured" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1978306109]
+layout_mode = 2
+text = "Poops Endured: Too many..."
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=159198619]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Quit" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1853273822]
+layout_mode = 2
+text = "Quit
+"
+
+[node name="Keep Playing" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2036426062]
+layout_mode = 2
+text = "Keep Playing"
+
+[node name="Restart" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2010068746]
+layout_mode = 2
+text = "Restart"
