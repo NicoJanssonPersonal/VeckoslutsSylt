@@ -6,7 +6,7 @@
 script = ExtResource("1_egwyr")
 Title = "Hands"
 Description = "Your very strong amazing weed pulling hands."
-Stats = "10 Damage
+Stats = "20 Damage
 0.75s action time"
 Cost = 10.0
 IconPath = "uid://cfspor0mpmk3p"

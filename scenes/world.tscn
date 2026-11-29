@@ -21,24 +21,24 @@
 [sub_resource type="Resource" id="Resource_7r4gi"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("3_k0juu")
-Chance = 0.1176
+Chance = 0.1
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
 
 [sub_resource type="Resource" id="Resource_w7kh3"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("2_4wyf3")
-Chance = 0.73154575
+Chance = 0.78
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
 
 [sub_resource type="Resource" id="Resource_xo05s"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("5_o8fc1")
-Chance = 0.0629908
+Chance = 0.05
 
 [sub_resource type="Resource" id="Resource_7t5mc"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("6_dss4m")
-Chance = 0.06786345
+Chance = 0.05
 
 [sub_resource type="Resource" id="Resource_lakw3"]
 script = ExtResource("2_7r4gi")
@@ -94,9 +94,9 @@ data = PackedVector3Array(0, 0, 1.3184999, 0.44349998, 0, 0.875, 0.44349998, 0, 
 script = ExtResource("1_nnsk1")
 Table = SubResource("Resource_4mrxx")
 SpawnShape = NodePath("SpawnArea/CollisionShape3D")
-BaseWeedsPerSecond = 1.0
-MaxActivePatches = 20
-FertilizeRadiusBonusPerSize = 1.0
+ShowDebugRings = false
+BasePatchDuration = 10.0
+MinPatchRadius = 2.0
 
 [node name="blockbench_export3" parent="." unique_id=2081123675 instance=ExtResource("14_o8fc1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.34626, 0, -13.880536)
@@ -137,7 +137,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.652388, -4.7683716e-07, -
 script = ExtResource("14_xo05s")
 poopTargetArea = NodePath("../SpawnArea")
 poops = [NodePath("blockbench_export/bajsplupp"), NodePath("blockbench_export/bajsboll"), NodePath("blockbench_export/bajskorv")]
-maxWaitTime = 20
+minWaitTime = 60
+maxWaitTime = 90
 
 [node name="blockbench_export" parent="bajsKastarn" unique_id=1394061779 instance=ExtResource("15_dss4m")]
 

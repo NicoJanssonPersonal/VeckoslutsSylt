@@ -73,7 +73,7 @@ public partial class EnviromentAndPoisonController : Node
     {
         //GD.Print(poisonLevel);
         currentPoisonLevel += poisonLevel;
-        GD.Print(currentPoisonLevel);
+        //GD.Print(currentPoisonLevel);
         PoisionEnviroment(currentPoisonLevel);
     }
 

@@ -9,7 +9,8 @@
 [node name="Bush" type="StaticBody3D" unique_id=2012210074 node_paths=PackedStringArray("mmWeeds")]
 collision_layer = 2
 script = ExtResource("1_frhsh")
-Reward = 1.0
+MaxLife = 300.0
+Reward = 7.5
 mmWeeds = NodePath("MultiMeshInstance3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1886209336]

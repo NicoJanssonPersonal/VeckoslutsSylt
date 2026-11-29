@@ -6,8 +6,8 @@
 script = ExtResource("1_4w4wy")
 Title = "Scissor"
 Description = "Cuts basic weeds, it is a scissor"
-Stats = "20 Damage
+Stats = "30 Damage
 0.75s action time."
-Cost = 10.0
+Cost = 50.0
 IconPath = "uid://nvgstqgcnjbc"
 metadata/_custom_type_script = "uid://broqjsdc8hs8d"

@@ -9,6 +9,8 @@
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_bpfwl")
+MaxLife = 150.0
+Reward = 10.0
 
 [node name="mushroom_mesh" parent="." unique_id=707594283 instance=ExtResource("2_eg7xf")]
 

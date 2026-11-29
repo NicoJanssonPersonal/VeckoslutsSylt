@@ -171,7 +171,7 @@ public partial class WeedSpawner : Node
 
         _activePatches.Add(patch);
 
-        GD.Print($"[WeedSpawner] Fertilized patch (Size {size}): Radius={patch.TargetRadius:F1}m, Rate={patch.WeedsPerSecond:F1}/s, Duration={patch.Duration:F1}s");
+        // GD.Print($"[WeedSpawner] Fertilized patch (Size {size}): Radius={patch.TargetRadius:F1}m, Rate={patch.WeedsPerSecond:F1}/s, Duration={patch.Duration:F1}s");
     }
 
     private WeedPatch CreatePatchAt(

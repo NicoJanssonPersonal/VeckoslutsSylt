@@ -9,8 +9,8 @@
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_tv2b5")
-MaxLife = 20.0
-Reward = 0.5
+MaxLife = 75.0
+Reward = 3.0
 weed = NodePath("maskros_mesh/maskros/stem")
 
 [node name="maskros_mesh" parent="." unique_id=1774253817 instance=ExtResource("2_p12c2")]

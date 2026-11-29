@@ -6,8 +6,8 @@
 script = ExtResource("1_3h84i")
 Title = "Weed whacker"
 Description = "The weed whacker does little damage, but damages the weeds quickly."
-Stats = "10 Damage
+Stats = "30 Damage
 No action time."
-Cost = 30.0
+Cost = 500.0
 IconPath = "uid://42rd2xr0il25"
 metadata/_custom_type_script = "uid://broqjsdc8hs8d"

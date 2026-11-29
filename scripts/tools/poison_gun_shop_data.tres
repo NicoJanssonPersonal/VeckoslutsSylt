@@ -6,8 +6,8 @@
 script = ExtResource("1_i21fr")
 Title = "Poison gun"
 Description = "This poison gun kills EVERYTHING, it's the best you can get."
-Stats = "10 Dps
+Stats = "30 Dps
 No action"
-Cost = 50.0
+Cost = 3000.0
 IconPath = "uid://bgerjfof2ik77"
 metadata/_custom_type_script = "uid://broqjsdc8hs8d"
