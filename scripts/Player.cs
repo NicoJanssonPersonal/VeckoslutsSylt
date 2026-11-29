@@ -151,6 +151,10 @@ public partial class Player : CharacterBody3D
 				_isCrouching = true;
 			}
 		}
+        if (Input.IsActionJustPressed("addPoison"))
+        {
+            EventBus.Instance.EmitSignal(EventBus.SignalName.Poisoner, 0.1f);
+        }
 
 		float targetHeight = _isCrouching ? CrouchHeight : StandHeight;
 		float targetHeadY = _isCrouching ? _crouchHeadY : _standHeadY;

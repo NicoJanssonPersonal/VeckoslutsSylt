@@ -1,0 +1,88 @@
+using Godot;
+using System;
+using System.Collections.Generic;
+
+public partial class EnviromentAndPoisonController : Node
+{
+    [Export] private MeshInstance3D Lawn;
+    private List<MeshInstance3D> plants = new();
+    Gradient LawnGradient = new Gradient();
+    Gradient poisonGradient = new Gradient();
+    private ShaderMaterial lawnShaderMat;
+    public override void _Ready()
+    {
+        foreach (Node child in GetChildren())
+        {
+            foreach (Node grandChild in child.GetChildren())
+            {
+                foreach (Node grandGrandChild in grandChild.GetChildren())
+                {
+                    if (grandGrandChild is MeshInstance3D bushNode &&
+                        bushNode.Name.ToString().StartsWith("bush", StringComparison.OrdinalIgnoreCase))
+                    {
+                        //GD.Print($"Found: {bushNode.Name} inside {grandChild.Name}");
+                        plants.Add(bushNode);
+                    }
+                }
+            }
+        }
+        EventBus.Instance.Poisoner += poisonDebug;
+
+
+        poisonGradient.SetColor(0, Colors.ForestGreen); // Start (0.0)
+        poisonGradient.SetColor(1, Colors.DarkViolet);  // End (1.0)
+        poisonGradient.AddPoint(0.5f, Colors.YellowGreen); // Middle (0.5)
+
+        LawnGradient.SetColor(0, Colors.ForestGreen); // Start (0.0)
+        LawnGradient.SetColor(1, Colors.SaddleBrown);  // End (1.0)
+        LawnGradient.AddPoint(0.5f, Colors.YellowGreen); // Middle (0.5)
+
+        var noise = new FastNoiseLite();
+        noise.NoiseType = FastNoiseLite.NoiseTypeEnum.Simplex;
+        noise.Seed = (int)GD.Randi();
+        noise.Frequency = 0.05f;
+
+        var noiseTex = new NoiseTexture2D();
+        noiseTex.Noise = noise;
+        noiseTex.Seamless = true;
+
+        // Wrap your existing LawnGradient into a GradientTexture1D
+        var gradientTex = new GradientTexture1D();
+        gradientTex.Gradient = LawnGradient;
+
+        // Assign the ShaderMaterial to Lawn
+        lawnShaderMat = new ShaderMaterial();
+        lawnShaderMat.Shader = GD.Load<Shader>("res://shaders/lawnShader.gdshader");
+        lawnShaderMat.SetShaderParameter("noise_tex", noiseTex);
+        lawnShaderMat.SetShaderParameter("lawn_gradient", gradientTex);
+        Lawn.MaterialOverride = lawnShaderMat;
+
+        //GD.Print($"Total bushes found: {plants.Count}");
+        PoisionEnviroment(0.5f);
+    }
+    private float currentPoisonLevel = 0;
+    private void poisonDebug(float poisonLevel)
+    {
+        //GD.Print(poisonLevel);
+        currentPoisonLevel += poisonLevel;
+        GD.Print(currentPoisonLevel);
+        PoisionEnviroment(currentPoisonLevel);
+    }
+
+    private void PoisionEnviroment(float poisionAmount)
+    {
+        float clampedPoison = Mathf.Clamp(poisionAmount, 0f, 1f);
+        Color plantDeathinessColor = poisonGradient.Sample(Mathf.Clamp(poisionAmount, 0f, 0.75f));
+
+        foreach (MeshInstance3D plant in plants)
+        {
+            if (plant.GetActiveMaterial(0) is StandardMaterial3D material)
+            {
+                material.AlbedoColor = plantDeathinessColor;
+            }
+        }
+
+        // Update the shader's poison_amount parameter directly
+        lawnShaderMat?.SetShaderParameter("poison_amount", clampedPoison);
+    }
+}

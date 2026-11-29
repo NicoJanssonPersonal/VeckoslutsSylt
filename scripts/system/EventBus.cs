@@ -15,6 +15,9 @@ public partial class EventBus : Node
 
     [Signal]
     public delegate void currentMoneyEventHandler(float money);
+
+    [Signal]
+    public delegate void PoisonerEventHandler(float poisonLevel);
     
     
     public override void _EnterTree()

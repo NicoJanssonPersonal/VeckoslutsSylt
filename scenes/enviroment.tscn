@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c5bxqpalgv7rc"]
+
+[ext_resource type="Script" uid="uid://dqgx3lxoab2om" path="res://scripts/EnviromentAndPoisonController.cs" id="1_g32t6"]
+[ext_resource type="PackedScene" uid="uid://b85e4yhelnyt2" path="res://assets/environment/treeOak1.glb" id="1_u4fla"]
+[ext_resource type="PackedScene" uid="uid://btgkjlvult3wj" path="res://assets/environment/treeOak2.glb" id="2_g32t6"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xxbxq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwgxs"]
+size = Vector3(2, 0.001, 2)
+
+[node name="Enviroment" type="Node" unique_id=407063512 node_paths=PackedStringArray("Lawn")]
+script = ExtResource("1_g32t6")
+Lawn = NodePath("Floor/Lawn")
+
+[node name="blockbench_export" parent="." unique_id=1642209009 instance=ExtResource("1_u4fla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.615171, 0, 0)
+
+[node name="blockbench_export12" parent="." unique_id=1716457207 instance=ExtResource("1_u4fla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.427385, 0, 17.169495)
+
+[node name="blockbench_export8" parent="." unique_id=104923155 instance=ExtResource("1_u4fla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.098675, 9.536743e-07, -7.9760942)
+
+[node name="blockbench_export9" parent="." unique_id=1864467295 instance=ExtResource("1_u4fla")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.594501, 2.861023e-06, 11.961367)
+
+[node name="blockbench_export2" parent="." unique_id=1110114097 instance=ExtResource("2_g32t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.167294, 0, 0)
+
+[node name="blockbench_export6" parent="." unique_id=1540888082 instance=ExtResource("2_g32t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1919575, 0, 11.510047)
+
+[node name="blockbench_export10" parent="." unique_id=1842215320 instance=ExtResource("2_g32t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.245419, 0, 17.920498)
+
+[node name="blockbench_export11" parent="." unique_id=551251765 instance=ExtResource("2_g32t6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.590946, 0, 6.3330326)
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=136735303]
+
+[node name="Lawn" type="MeshInstance3D" parent="Floor" unique_id=2144525831]
+transform = Transform3D(14.448255, 0, 0, 0, 1, 0, 0, 0, 17.947035, 0, 0, -5.036662)
+mesh = SubResource("PlaneMesh_xxbxq")
+
+[node name="Floor" type="CollisionShape3D" parent="Floor" unique_id=1183914966]
+transform = Transform3D(14.448255, 0, 0, 0, 1, 0, 0, 0, 17.947035, 0, 0, -4.983954)
+shape = SubResource("BoxShape3D_rwgxs")
+
+[editable path="blockbench_export"]
