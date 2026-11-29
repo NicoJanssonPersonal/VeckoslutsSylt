@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ToolShopData" format=3 uid="uid://ck26qyunn2aw6"]
+
+[ext_resource type="Script" uid="uid://broqjsdc8hs8d" path="res://scripts/tools/ToolShopData.cs" id="1_3h84i"]
+
+[resource]
+script = ExtResource("1_3h84i")
+Title = "Weed whacker"
+Description = "The weed whacker does little damage, but damages the weeds quickly."
+Stats = "10 Damage\\n No action time."
+Cost = 30.0
+IconPath = "uid://42rd2xr0il25"
+metadata/_custom_type_script = "uid://broqjsdc8hs8d"

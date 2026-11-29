@@ -24,6 +24,8 @@ public partial class Player : CharacterBody3D
     private Tools _currentTool;
     private int _currentToolIndex;
 
+    public Tools[] OwnedTools {get; private set; }
+
     private PackedScene _shopScene = GD.Load<PackedScene>("res://scenes/super_weed_whacker_shop.tscn");
     private SuperWeedWhackerShop _activeShop;
 
@@ -33,7 +35,7 @@ public partial class Player : CharacterBody3D
             return;
         _activeShop = _shopScene.Instantiate<SuperWeedWhackerShop>();
         _activeShop.Closed += CloseShop;
-        _activeShop.RefreshAffordability(Gamemanager.CurrentMoney);
+        _activeShop.Initialize(this);
         Input.MouseMode = Input.MouseModeEnum.Visible;
         GetTree().CurrentScene.AddChild(_activeShop);
     }
@@ -52,7 +54,40 @@ public partial class Player : CharacterBody3D
             Input.MouseMode = Input.MouseModeEnum.Captured;
         }
     }
-	
+    
+    public void SelectTool(int index)
+    {
+        SetTool(index);
+    }
+
+    public void UnlockTool(int index)
+    {
+        if (_tools == null || index < 0 || index >= _tools.Length)
+            return;
+
+        _tools[index].Unlock();
+    }
+
+    private void CycleTool(int step)
+    {
+        if (_tools == null || _tools.Length == 0)
+            return;
+
+        int count = _tools.Length;
+        int candidate = _currentToolIndex;
+
+        for (int i = 0; i < count; i++)
+        {
+            candidate = ((candidate + step) % count + count) % count;
+            if (_tools[candidate].IsOwned)
+            {
+                _currentToolIndex = candidate;
+                SetTool(_currentToolIndex);
+                return;
+            }
+        }
+    }
+
     public override void _Ready()
 	{
 		Settings.LoadData();
@@ -68,8 +103,16 @@ public partial class Player : CharacterBody3D
 		Input.MouseMode = Input.MouseModeEnum.Captured; 
 
         _tools = _rayCast.GetChildren().OfType<Tools>().ToArray();
+        OwnedTools = _tools;
         _currentToolIndex = 0;
-        SetTool(_currentToolIndex);
+        if (_tools.Length > 0 && !_tools[_currentToolIndex].IsOwned)
+        {
+            CycleTool(1);
+        }
+        else
+        {
+            SetTool(_currentToolIndex);
+        }
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -183,15 +226,11 @@ public partial class Player : CharacterBody3D
         {
             if (mouseEvent.ButtonIndex == MouseButton.WheelUp)
             {
-                _currentToolIndex++;
-
-                SetTool((_currentToolIndex + _tools.Length) % _tools.Length);
+                CycleTool(1); 
             }
             else if (mouseEvent.ButtonIndex == MouseButton.WheelDown)
             {
-                _currentToolIndex--;
-
-                SetTool((_currentToolIndex + _tools.Length) % _tools.Length);
+                CycleTool(-1);   
             }
         }
     }

@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://bww32p1nbu80u" path="res://scripts/Player.cs" id="1_4flbx"]
 [ext_resource type="PackedScene" uid="uid://b0frlo2iug7e5" path="res://scenes/handTool.tscn" id="2_g2els"]
 [ext_resource type="PackedScene" uid="uid://d7hnpkousbb1" path="res://scenes/sax.tscn" id="3_qlg0r"]
+[ext_resource type="Resource" uid="uid://bkj33mq3tutwk" path="res://scripts/tools/hand_shop_data.tres" id="3_smehm"]
 [ext_resource type="PackedScene" uid="uid://dncbgtacdf1og" path="res://scenes/scythe.tscn" id="4_tuyoq"]
-[ext_resource type="PackedScene" uid="uid://cy7aeu7nerdqn" path="res://scenes/weed_whacker.tscn" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://cy7aeu7nerdqn" path="res://scenes/WeedWhacker.tscn" id="5_qlg0r"]
+[ext_resource type="Resource" uid="uid://dpirny1dl5uhv" path="res://scripts/tools/scissors_shop_data.tres" id="5_ur7pv"]
+[ext_resource type="Resource" uid="uid://c83jp3elebwdf" path="res://scripts/tools/scythe_shop_data.tres" id="7_y4r1p"]
+[ext_resource type="Resource" uid="uid://ck26qyunn2aw6" path="res://scripts/tools/weed_whacker_shop_data.tres" id="9_ur7pv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abqvh"]
 
@@ -29,18 +33,23 @@ collision_mask = 3
 [node name="HandTool" parent="HEAD/Camera3D/RayCast3D" unique_id=1960500986 instance=ExtResource("2_g2els")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49649596, -0.3778087, -0.80246073)
 visible = false
+IsOwned = true
+ShopData = ExtResource("3_smehm")
 
 [node name="Sax" parent="HEAD/Camera3D/RayCast3D" unique_id=191709495 instance=ExtResource("3_qlg0r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40573382, -1.0989139)
 visible = false
+ShopData = ExtResource("5_ur7pv")
 
 [node name="scythe" parent="HEAD/Camera3D/RayCast3D" unique_id=1229385757 instance=ExtResource("4_tuyoq")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -0.39154994, -1.4782699, -1.223116)
 visible = false
 _damage = 30
+ShopData = ExtResource("7_y4r1p")
 
 [node name="weedWhacker" parent="HEAD/Camera3D/RayCast3D" unique_id=291858807 instance=ExtResource("5_qlg0r")]
 transform = Transform3D(0.9472788, -3.686237e-09, 0.32041082, 0.252711, 0.6147666, -0.74712753, -0.19697787, 0.7887092, 0.5823554, 0.09404853, -2.1521695, -1.6910702)
+ShopData = ExtResource("9_ur7pv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

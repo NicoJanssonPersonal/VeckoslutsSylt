@@ -1,4 +1,5 @@
 using Godot;
+using System;
 
 public partial class Tools : Node3D
 {
@@ -7,6 +8,8 @@ public partial class Tools : Node3D
     [Export] protected AnimationPlayer _animPlayer;
     protected bool _isPickingUp = false;
     [Export] protected int _damage;
+    [Export] public bool IsOwned { get; set; }
+    [Export] public ToolShopData ShopData { get; set; }
 
     public override void _Ready()
     {
@@ -23,6 +26,11 @@ public partial class Tools : Node3D
             _isPickingUp = false;
         }
     }
+    public void Unlock()
+    {
+        IsOwned = true;
+    }
     public virtual void useTool() {}
     public virtual void stopUsingTool(){}
+
 }
