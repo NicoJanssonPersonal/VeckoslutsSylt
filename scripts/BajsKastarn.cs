@@ -106,8 +106,8 @@ public partial class BajsKastarn : Node3D
 	{
 
 
-		float Fertilazation = PoopIndex + 1;
-		EventBus.Instance.EmitSignal(EventBus.SignalName.PoopLanded, projectile.GlobalPosition, Fertilazation);
+		float Fertilization = PoopIndex + 1;
+		EventBus.Instance.EmitSignal(EventBus.SignalName.PoopLanded, projectile.GlobalPosition, Fertilization);
 
 		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
 		if (GodotObject.IsInstanceValid(projectile))

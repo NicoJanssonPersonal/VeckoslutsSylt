@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://buj5rmuf8wpwe"]
+
+[ext_resource type="Script" uid="uid://kdwah8f3m0m0" path="res://scripts/weeds/Weed.cs" id="1_1ytv2"]
+[ext_resource type="PackedScene" uid="uid://mve6snkkmjrj" path="res://assets/weeds/lupin.glb" id="2_tx0xj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxbxq"]
+
+[node name="Lupin" type="StaticBody3D" unique_id=496916947 node_paths=PackedStringArray("weed")]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_1ytv2")
+MaxLife = 40.0
+Reward = 0.75
+weed = NodePath("lupin_mesh/lupin/stem")
+
+[node name="lupin_mesh" parent="." unique_id=370639892 instance=ExtResource("2_tx0xj")]
+transform = Transform3D(0.455, 0, 0, 0, 0.455, 0, 0, 0, 0.455, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1260416903]
+transform = Transform3D(0.32, 0, 0, 0, 0.32, 0, 0, 0, 0.32, 0, 0.3016478, 0)
+shape = SubResource("CapsuleShape3D_xxbxq")
+
+[editable path="lupin_mesh"]

@@ -8,33 +8,46 @@
 [ext_resource type="PackedScene" uid="uid://jfgjukp6b33c" path="res://scenes/weeds/bush.tscn" id="3_k0juu"]
 [ext_resource type="Script" uid="uid://bkfs6rtggmpp2" path="res://scripts/system/Gamemanager.cs" id="5_71j4m"]
 [ext_resource type="PackedScene" uid="uid://b5f6mc6fjgmw4" path="res://scenes/UI.tscn" id="5_i7141"]
-[ext_resource type="PackedScene" uid="uid://cqujubaiplldf" path="res://assets/weeds/maskros.glb" id="5_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://c26t02yivfhei" path="res://scenes/weeds/maskRos.tscn" id="5_o8fc1"]
+[ext_resource type="PackedScene" uid="uid://buj5rmuf8wpwe" path="res://scenes/weeds/lupin.tscn" id="6_dss4m"]
+[ext_resource type="PackedScene" uid="uid://dky8j8tg3f055" path="res://scenes/weeds/flygsvamp.tscn" id="7_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://c5bxqpalgv7rc" path="res://scenes/enviroment.tscn" id="13_jhx03"]
 [ext_resource type="PackedScene" uid="uid://dsi0wj2kuijf1" path="res://assets/environment/houseNeighbor.glb" id="14_o8fc1"]
 [ext_resource type="Script" uid="uid://uigeinjesenl" path="res://scripts/BajsKastarn.cs" id="14_xo05s"]
 [ext_resource type="PackedScene" uid="uid://boo4b233oe6uy" path="res://assets/environment/bajskorv.glb" id="15_dss4m"]
+[ext_resource type="PackedScene" uid="uid://fepghqhlc2lu" path="res://scenes/OldMan.tscn" id="15_xo05s"]
 [ext_resource type="PackedScene" uid="uid://dwk5xkq616qqh" path="res://assets/environment/shed.glb" id="16_dss4m"]
 
 [sub_resource type="Resource" id="Resource_7r4gi"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("3_k0juu")
-Chance = 0.11
+Chance = 0.1176
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
 
 [sub_resource type="Resource" id="Resource_w7kh3"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("2_4wyf3")
-Chance = 0.7982001
+Chance = 0.73154575
 metadata/_custom_type_script = "uid://drpe2j2lvodwo"
 
 [sub_resource type="Resource" id="Resource_xo05s"]
 script = ExtResource("2_7r4gi")
 Scene = ExtResource("5_o8fc1")
-Chance = 0.09179993
+Chance = 0.0629908
+
+[sub_resource type="Resource" id="Resource_7t5mc"]
+script = ExtResource("2_7r4gi")
+Scene = ExtResource("6_dss4m")
+Chance = 0.06786345
+
+[sub_resource type="Resource" id="Resource_lakw3"]
+script = ExtResource("2_7r4gi")
+Scene = ExtResource("7_7t5mc")
+Chance = 0.02
 
 [sub_resource type="Resource" id="Resource_4mrxx"]
 script = ExtResource("2_i7141")
-Entries = Array[ExtResource("2_7r4gi")]([SubResource("Resource_7r4gi"), SubResource("Resource_w7kh3"), SubResource("Resource_xo05s")])
+Entries = Array[ExtResource("2_7r4gi")]([SubResource("Resource_7r4gi"), SubResource("Resource_w7kh3"), SubResource("Resource_xo05s"), SubResource("Resource_7t5mc"), SubResource("Resource_lakw3")])
 metadata/_custom_type_script = "uid://bmharn13hot3y"
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_q2qqt"]
@@ -98,8 +111,9 @@ light_energy = 2.6
 shadow_enabled = true
 shadow_bias = 0.01
 
-[node name="CharacterBody3D" parent="." unique_id=1521399822 instance=ExtResource("2_rwgxs")]
+[node name="CharacterBody3D" parent="." unique_id=1521399822 node_paths=PackedStringArray("Shopkeeper") instance=ExtResource("2_rwgxs")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.74225366, 0, 1.3249772)
+Shopkeeper = NodePath("../OldMan")
 
 [node name="Control" parent="CharacterBody3D" unique_id=714371345 instance=ExtResource("5_i7141")]
 metadata/_edit_use_anchors_ = true
@@ -146,6 +160,9 @@ shape = SubResource("BoxShape3D_cbyeo")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="shed/shed2/StaticBody3D" unique_id=1399284998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062499523, 0.0625, 0.062499523)
 shape = SubResource("ConcavePolygonShape3D_jhx03")
+
+[node name="OldMan" parent="." unique_id=1854916432 instance=ExtResource("15_xo05s")]
+transform = Transform3D(0.28288278, 0, 0.9591545, 0, 1, 0, -0.9591545, 0, 0.28288278, 5.1240907, 0, 0)
 
 [editable path="bajsKastarn/blockbench_export"]
 [editable path="shed"]

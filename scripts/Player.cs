@@ -19,7 +19,8 @@ public partial class Player : CharacterBody3D
 	private float _standHeadY;
 	private float _crouchHeadY;
 	private bool _isCrouching = false;
-    [Export] public ToolInventory Inventory {get; set;} 
+    [Export] public ToolInventory Inventory {get; set;}
+    [Export] public StaticBody3D Shopkeeper { get; set; }
 
     private PackedScene _shopScene = GD.Load<PackedScene>("res://scenes/super_weed_whacker_shop.tscn");
     private SuperWeedWhackerShop _activeShop;
@@ -142,14 +143,14 @@ public partial class Player : CharacterBody3D
 	}
 
     public override void _UnhandledInput(InputEvent @event)
-    {
+    {   
         if (@event is InputEventKey keyEvent && keyEvent.Pressed && !keyEvent.Echo)
         {
             if (keyEvent.Keycode == Key.I)
             {
                 if (_activeShop != null && GodotObject.IsInstanceValid(_activeShop))
                     CloseShop();
-                else
+                else if (IsLookingAtShopkeeper())
                     OpenShop();
                 return;
             }
@@ -187,5 +188,18 @@ public partial class Player : CharacterBody3D
                 Inventory.Cycle(1);
             }
         }
+    }
+
+    private bool IsLookingAtShopkeeper()
+    {
+        if (Inventory == null || Shopkeeper == null || !Inventory.IsColliding())
+            return false;
+
+        if (Inventory.GetCollider() is Node hitNode)
+        {
+            return hitNode == Shopkeeper || Shopkeeper.IsAncestorOf(hitNode);
+        }
+
+        return false;
     }
 }

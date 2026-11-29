@@ -31,37 +31,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58134985, 0.10247895)
 
 [node name="RayCast3D" type="RayCast3D" parent="HEAD/Camera3D" unique_id=1674448134]
-target_position = Vector3(0, 0, -10)
+target_position = Vector3(0, 0, -5)
 collision_mask = 3
 script = ExtResource("2_y4r1p")
 
 [node name="HandTool" parent="HEAD/Camera3D/RayCast3D" unique_id=1960500986 instance=ExtResource("2_g2els")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.2902001, -0.21288824, -0.30610284)
 visible = false
-_enviromentDamage = 1.0
 ShopData = ExtResource("3_smehm")
 
 [node name="Sax" parent="HEAD/Camera3D/RayCast3D" unique_id=191709495 instance=ExtResource("3_qlg0r")]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, -0.18961549, -0.30543417)
 visible = false
-_enviromentDamage = 1.0
 ShopData = ExtResource("5_ur7pv")
 
 [node name="scythe" parent="HEAD/Camera3D/RayCast3D" unique_id=1229385757 instance=ExtResource("4_tuyoq")]
 transform = Transform3D(-0.15, 0, -2.2649372e-08, 0, 0.15, 0, 2.2649372e-08, 0, -0.15, -0.13145876, -0.25321078, -0.18658674)
 visible = false
 _damage = 30
-_enviromentDamage = 5.0
 ShopData = ExtResource("7_y4r1p")
 
 [node name="weedWhacker" parent="HEAD/Camera3D/RayCast3D" unique_id=291858807 instance=ExtResource("5_qlg0r")]
 transform = Transform3D(0.11398796, 0, 0.05130053, 0, 0.125, 0, -0.05130053, 0, 0.11398796, 0.09575811, -0.3132981, -0.27173135)
 visible = false
-_enviromentDamage = 25.0
 ShopData = ExtResource("9_ur7pv")
 
 [node name="poisonGun" parent="HEAD/Camera3D/RayCast3D" unique_id=1451957141 instance=ExtResource("11_d2wvv")]
 transform = Transform3D(-0.032962106, 0, 0.14633352, 0, 0.14999999, 0, -0.14633352, 0, -0.032962106, 0.22521913, -0.18008947, -0.305522)
+_enviromentDamage = 0.0
 ShopData = ExtResource("12_3v2ag")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]

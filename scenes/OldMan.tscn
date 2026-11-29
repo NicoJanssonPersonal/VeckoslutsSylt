@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://fepghqhlc2lu"]
+
+[ext_resource type="PackedScene" uid="uid://djnu3oisn7f3n" path="res://assets/environment/oldMan.glb" id="1_558gs"]
+[ext_resource type="Script" uid="uid://f7qewl80b343" path="res://scripts/OldMan.cs" id="1_ameew"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxbxq"]
+
+[node name="OldMan" type="StaticBody3D" unique_id=1854916432 node_paths=PackedStringArray("_animPlayer")]
+script = ExtResource("1_ameew")
+_animPlayer = NodePath("OldMan_mesh/AnimationPlayer")
+
+[node name="OldMan_mesh" parent="." unique_id=248700161 instance=ExtResource("1_558gs")]
+transform = Transform3D(1.425, 0, 0, 0, 1.425, 0, 0, 0, 1.425, 0, 0, 0)
+
+[node name="Skeleton3D" parent="OldMan_mesh/fisherman/leftArm" parent_id_path=PackedInt32Array(248700161, 798298369) index="0" unique_id=681338424]
+bones/0/position = Vector3(-0.1875, 0.1875, -0.015625)
+bones/1/rotation = Quaternion(0, 0, 0.3007058, 0.953717)
+bones/2/rotation = Quaternion(0, 0, 0.6755902, 0.7372773)
+
+[node name="Skeleton3D" parent="OldMan_mesh/fisherman/body2" parent_id_path=PackedInt32Array(248700161, 846363310) index="0" unique_id=394423613]
+bones/0/rotation = Quaternion(-0.043619387, 0, 0, 0.99904823)
+bones/1/rotation = Quaternion(-0.065403126, 0, 0, 0.99785894)
+
+[node name="hatt" parent="OldMan_mesh/fisherman/body2/Skeleton3D" index="1" unique_id=1462724664]
+mesh = null
+
+[node name="Skeleton3D" parent="OldMan_mesh/fisherman/legs" parent_id_path=PackedInt32Array(248700161, 730917539) index="0" unique_id=1124217388]
+bones/0/rotation = Quaternion(0, 0, 0.9940564, 0.10886688)
+bones/1/rotation = Quaternion(0.0085365735, -0.06484344, 0.086968645, 0.9940618)
+bones/2/rotation = Quaternion(0, 0, 0.9940564, -0.10886688)
+bones/3/rotation = Quaternion(0.0085365735, 0.06484344, -0.086968645, 0.9940618)
+
+[node name="Skeleton3D" parent="OldMan_mesh/fisherman/rightArm" parent_id_path=PackedInt32Array(248700161, 982179836) index="0" unique_id=325552213]
+bones/0/position = Vector3(0.1875, 0.1875, -0.015625)
+bones/1/rotation = Quaternion(0, 0, -0.3007058, 0.953717)
+bones/2/rotation = Quaternion(0, 0, -0.6755902, 0.7372773)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=640722249]
+transform = Transform3D(1.295, 0, 0, 0, 1.295, 0, 0, 0, 1.295, 0, 0.70667356, 0)
+shape = SubResource("CapsuleShape3D_xxbxq")
+
+[editable path="OldMan_mesh"]

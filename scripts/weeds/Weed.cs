@@ -50,6 +50,10 @@ public partial class Weed : StaticBody3D
 				mmWeeds.MaterialOverride = _uniqueMaterial;
 			}
 		}
+        else
+        {
+            return;
+        }
 		_uniqueMaterial.AlbedoColor = Colors.ForestGreen;
 	}
 

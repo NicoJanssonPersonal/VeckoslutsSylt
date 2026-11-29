@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dky8j8tg3f055"]
+
+[ext_resource type="Script" uid="uid://kdwah8f3m0m0" path="res://scripts/weeds/Weed.cs" id="1_bpfwl"]
+[ext_resource type="PackedScene" uid="uid://d2viua7bnlsxa" path="res://assets/weeds/svamp.glb" id="2_eg7xf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_xxbxq"]
+
+[node name="Flygsvamp" type="StaticBody3D" unique_id=185460869]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_bpfwl")
+
+[node name="mushroom_mesh" parent="." unique_id=707594283 instance=ExtResource("2_eg7xf")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=125252363]
+transform = Transform3D(0.42, 0, 0, 0, 0.42, 0, 0, 0, 0.42, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_xxbxq")
+
+[editable path="mushroom_mesh"]
