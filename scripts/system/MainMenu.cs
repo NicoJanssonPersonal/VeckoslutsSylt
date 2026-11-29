@@ -11,6 +11,7 @@ public partial class MainMenu : Control
 
     public override void _Ready()
     {
+        _settingsMenu.Visible = false;
         // Ensure the mouse cursor is visible (important if returning from a 3D FPS game)
         Input.MouseMode = Input.MouseModeEnum.Visible;
 

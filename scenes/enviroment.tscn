@@ -6,11 +6,13 @@
 [ext_resource type="ArrayMesh" uid="uid://coewsebsix8m" path="res://assets/weeds/grass_blade.tres" id="4_qh1bb"]
 [ext_resource type="Script" uid="uid://chr01m4qhsj0j" path="res://scripts/Lawn.cs" id="5_i6lat"]
 [ext_resource type="Shader" uid="uid://be2ow8uunqxxu" path="res://shaders/grass_blades.gdshader" id="6_i6lat"]
+[ext_resource type="PackedScene" uid="uid://b7jqt74nlkwoe" path="res://assets/environment/powerLine.glb" id="7_hhe2l"]
 [ext_resource type="PackedScene" uid="uid://brdttsx7kypp3" path="res://assets/environment/fence.glb" id="7_hkis7"]
 [ext_resource type="PackedScene" uid="uid://18ghjrh8pdus" path="res://assets/environment/gate.glb" id="8_vm31j"]
 [ext_resource type="PackedScene" uid="uid://pxqka5c62ory" path="res://assets/environment/stensak.glb" id="9_q2qqt"]
 [ext_resource type="PackedScene" uid="uid://dape4lqwxqv7g" path="res://assets/environment/hedge.glb" id="10_8toyb"]
 [ext_resource type="PackedScene" uid="uid://cqj83tjge4g3n" path="res://assets/environment/house (1).glb" id="10_hhe2l"]
+[ext_resource type="PackedScene" uid="uid://6ak1xgctu8cd" path="res://assets/environment/rockCircle.glb" id="12_iced0"]
 [ext_resource type="Texture2D" uid="uid://binmmxl0fxccw" path="res://assets/environment/hedge_0.png" id="12_q2qqt"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_xxbxq"]
@@ -42,6 +44,9 @@ buffer = PackedFloat32Array(0.16668914, 0.009919828, -0.3488596, -14.405672, 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iced0"]
 size = Vector3(13.062775, 9.197144, 8.7265625)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_cbyeo"]
+height = 9.442383
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61lcc"]
 resource_name = "material_0"
@@ -142,6 +147,24 @@ MaxScale = 0.365
 
 [node name="PlayArea" type="Node" parent="." unique_id=1787004914]
 
+[node name="blockbench_export" parent="PlayArea" unique_id=86461812 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, 5.053633, 0, 12.111588)
+
+[node name="blockbench_export5" parent="PlayArea" unique_id=808482171 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, 18.220924, 0, 0.6404579)
+
+[node name="blockbench_export6" parent="PlayArea" unique_id=1942906580 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, 31.400082, 0, -10.841009)
+
+[node name="blockbench_export2" parent="PlayArea" unique_id=160058690 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, -8.118584, 0, 23.505299)
+
+[node name="blockbench_export3" parent="PlayArea" unique_id=6872215 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, -21.175682, 0, 34.880432)
+
+[node name="blockbench_export4" parent="PlayArea" unique_id=928571497 instance=ExtResource("7_hhe2l")]
+transform = Transform3D(0.65687335, 0, -0.7540009, 0, 1, 0, 0.7540009, 0, 0.65687335, -34.18354, 0, 46.212666)
+
 [node name="FENCEStaticBody3D" type="StaticBody3D" parent="PlayArea" unique_id=370878018]
 
 [node name="gate" parent="PlayArea/FENCEStaticBody3D" unique_id=1647591059 instance=ExtResource("8_vm31j")]
@@ -240,6 +263,15 @@ size = Vector3(12.265198, 4.979492, 8.411255)
 
 [node name="blockbench_export7" parent="PlayArea" unique_id=574962253 instance=ExtResource("2_g32t6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9469056, 0, 4.3271427)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="PlayArea/blockbench_export7/oak" parent_id_path=PackedInt32Array(574962253, 199468811) index="0" unique_id=1840102606]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayArea/blockbench_export7/oak/StaticBody3D" unique_id=628874170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5056686, 0)
+shape = SubResource("CylinderShape3D_cbyeo")
+
+[node name="blockbench_export8" parent="PlayArea" unique_id=439333531 instance=ExtResource("12_iced0")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -3.949498, 0.12789416, 4.3309703)
 
 [node name="hedges" type="Node3D" parent="." unique_id=452428362]
 
@@ -400,4 +432,5 @@ transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -13.313092, 0, 11.261203)
 
 [editable path="blockbench_export"]
+[editable path="PlayArea/blockbench_export7"]
 [editable path="hedges/blockbench_export"]
