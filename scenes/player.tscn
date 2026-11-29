@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://dpirny1dl5uhv" path="res://scripts/tools/scissors_shop_data.tres" id="5_ur7pv"]
 [ext_resource type="Resource" uid="uid://c83jp3elebwdf" path="res://scripts/tools/scythe_shop_data.tres" id="7_y4r1p"]
 [ext_resource type="Resource" uid="uid://ck26qyunn2aw6" path="res://scripts/tools/weed_whacker_shop_data.tres" id="9_ur7pv"]
+[ext_resource type="PackedScene" uid="uid://ci1psb4thyjxo" path="res://scenes/poison_gun.tscn" id="11_d2wvv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_abqvh"]
 
@@ -26,7 +27,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Camera3D" type="Camera3D" parent="HEAD" unique_id=23880391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58134985, 0.10247895)
-fov = 80.0
 
 [node name="RayCast3D" type="RayCast3D" parent="HEAD/Camera3D" unique_id=1674448134]
 target_position = Vector3(0, 0, -10)
@@ -51,8 +51,12 @@ ShopData = ExtResource("7_y4r1p")
 
 [node name="weedWhacker" parent="HEAD/Camera3D/RayCast3D" unique_id=291858807 instance=ExtResource("5_qlg0r")]
 transform = Transform3D(0.11398796, 0, 0.05130053, 0, 0.125, 0, -0.05130053, 0, 0.11398796, 0.09575811, -0.3132981, -0.27173135)
+visible = false
 IsOwned = true
 ShopData = ExtResource("9_ur7pv")
+
+[node name="poisonGun" parent="HEAD/Camera3D/RayCast3D" unique_id=1451957141 instance=ExtResource("11_d2wvv")]
+transform = Transform3D(-0.032962106, 0, 0.14633352, 0, 0.14999999, 0, -0.14633352, 0, -0.032962106, 0.22521913, -0.18008947, -0.305522)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244889598]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
